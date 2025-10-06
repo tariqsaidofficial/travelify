@@ -1,15 +1,18 @@
 class ApiEndpoints {
-  // Base URL
-  static const String baseUrl = 'http://localhost:8000/api';
+  // Base URL - Updated to match Django backend
+  static const String baseUrl = 'http://localhost:8000/api/v1';
   
-  // Authentication Endpoints
+  // Authentication Endpoints - Updated to match Django URLs
   static const String register = '/auth/register/';
   static const String login = '/auth/login/';
   static const String logout = '/auth/logout/';
   static const String refreshToken = '/auth/refresh/';
   static const String verifyEmail = '/auth/verify-email/';
   static const String resetPassword = '/auth/reset-password/';
+  static const String resetPasswordConfirm = '/auth/reset-password/confirm/';
+  static const String changePassword = '/auth/change-password/';
   static const String profile = '/auth/profile/';
+  static const String userStats = '/auth/stats/';
   
   // Hotels Endpoints
   static const String hotels = '/hotels/';
