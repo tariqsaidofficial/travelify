@@ -1,3 +1,5 @@
+![Travelify Logo](https://raw.githubusercontent.com/tariqsaidofficial/travelify/main/docs/logo.png)
+
 # Travelify - Comprehensive Travel Platform
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
