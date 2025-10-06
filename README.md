@@ -1,4 +1,6 @@
-![Travelify Logo](https://raw.githubusercontent.com/tariqsaidofficial/travelify/main/docs/logo.png)
+<div align="center">
+  <img src="docs/logo.png" alt="Travelify Logo" width="200">
+</div>
 
 # Travelify - Comprehensive Travel Platform
 
