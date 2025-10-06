@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'route_names.dart';
+import '../../presentation/screens/splash_screen.dart';
 import '../../presentation/screens/auth/login_screen.dart';
 import '../../presentation/screens/auth/register_screen.dart';
 import '../../presentation/screens/auth/forgot_password_screen.dart';
@@ -27,12 +28,19 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: RouteNames.root,
     debugLogDiagnostics: true,
     redirect: (context, state) {
+      final currentPath = state.uri.toString();
       final isLoggedIn = authState.isAuthenticated;
-      final isOnboarding = state.location == RouteNames.onboarding;
-      final isAuth = state.location.startsWith('/auth') || 
-                     state.location == RouteNames.login ||
-                     state.location == RouteNames.register ||
-                     state.location == RouteNames.forgotPassword;
+      final isSplash = currentPath == RouteNames.root;
+      final isOnboarding = currentPath == RouteNames.onboarding;
+      final isAuth = currentPath.startsWith('/auth') || 
+                     currentPath == RouteNames.login ||
+                     currentPath == RouteNames.register ||
+                     currentPath == RouteNames.forgotPassword;
+      
+      // Don't redirect from splash screen - let it handle navigation
+      if (isSplash) {
+        return null;
+      }
       
       // Show onboarding for first-time users
       if (!authState.hasSeenOnboarding && !isOnboarding) {
@@ -52,10 +60,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      // Root route
+      // Root route - Splash Screen
       GoRoute(
         path: RouteNames.root,
-        redirect: (context, state) => RouteNames.home,
+        name: 'splash',
+        builder: (context, state) => const SplashScreen(),
       ),
       
       // Onboarding

@@ -29,7 +29,7 @@ class AuthState {
     this.isLoading = false,
     this.isAuthenticated = false,
     this.error,
-    this.hasSeenOnboarding = false,
+    this.hasSeenOnboarding = true, // Skip onboarding for now
   });
 
   AuthState copyWith({
@@ -62,8 +62,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
     state = state.copyWith(isLoading: true);
     
     try {
-      // Check if user has seen onboarding
-      final hasSeenOnboarding = await _storageService.getBool('has_seen_onboarding') ?? false;
+      // Skip onboarding for now - always set to true
+      final hasSeenOnboarding = true; // await _storageService.getBool('has_seen_onboarding') ?? false;
       
       // Check if user is logged in
       final isLoggedIn = await _authRepository.isLoggedIn();

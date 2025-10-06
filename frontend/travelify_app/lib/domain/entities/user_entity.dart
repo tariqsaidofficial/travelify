@@ -41,6 +41,42 @@ class UserEntity extends Equatable {
     return '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'.toUpperCase();
   }
 
+  UserEntity copyWith({
+    String? id,
+    String? email,
+    String? firstName,
+    String? lastName,
+    String? phoneNumber,
+    String? role,
+    bool? isVerified,
+    bool? isActive,
+    int? loyaltyPoints,
+    String? profilePicture,
+    String? preferredLanguage,
+    String? preferredCurrency,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    DateTime? lastLogin,
+  }) {
+    return UserEntity(
+      id: id ?? this.id,
+      email: email ?? this.email,
+      firstName: firstName ?? this.firstName,
+      lastName: lastName ?? this.lastName,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      role: role ?? this.role,
+      isVerified: isVerified ?? this.isVerified,
+      isActive: isActive ?? this.isActive,
+      loyaltyPoints: loyaltyPoints ?? this.loyaltyPoints,
+      profilePicture: profilePicture ?? this.profilePicture,
+      preferredLanguage: preferredLanguage ?? this.preferredLanguage,
+      preferredCurrency: preferredCurrency ?? this.preferredCurrency,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      lastLogin: lastLogin ?? this.lastLogin,
+    );
+  }
+
   @override
   List<Object?> get props => [
         id,

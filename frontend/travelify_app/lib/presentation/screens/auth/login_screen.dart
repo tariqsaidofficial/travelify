@@ -8,9 +8,9 @@ import '../../../core/routes/route_names.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/utils/helpers.dart';
 import '../../providers/auth_provider.dart';
-import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 import '../../widgets/loading_widget.dart';
+import '../../widgets/mobile_optimized_button.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -51,7 +51,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0), // Following mobile guidelines
           child: Form(
             key: _formKey,
             child: Column(
@@ -105,11 +105,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 
                 const SizedBox(height: 32),
                 
-                // Login Button
-                CustomButton(
+                // Login Button - Mobile Optimized
+                MobileOptimizedButton(
                   text: AppStrings.login,
                   onPressed: authState.isLoading ? null : _handleLogin,
                   isLoading: authState.isLoading,
+                  isPrimary: true,
                 ),
                 
                 const SizedBox(height: 24),
@@ -137,40 +138,29 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget _buildHeader() {
     return Column(
       children: [
-        // App Logo
+        // Travelify Logo - using the correct logo
         Container(
-          width: 80,
-          height: 80,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: const Icon(
-            Icons.travel_explore,
-            color: Colors.white,
-            size: 40,
+          width: 120,
+          height: 120,
+          child: Image.asset(
+            'assets/images/logo.png',
+            fit: BoxFit.contain,
           ),
         ),
         
         const SizedBox(height: 24),
         
+        // Email label following mobile guidelines
         Text(
-          'Welcome Back!',
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+          'Email',
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w500,
+            color: Colors.grey[700],
+            fontSize: 16, // Primary text size for mobile
           ),
         ),
         
         const SizedBox(height: 8),
-        
-        Text(
-          'Sign in to continue to ${AppStrings.appName}',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.textSecondary,
-          ),
-          textAlign: TextAlign.center,
-        ),
       ],
     );
   }
@@ -191,7 +181,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               },
               activeColor: AppColors.primary,
             ),
-            const Text('Remember me'),
+            Text(
+              'Remember me',
+              style: TextStyle(
+                fontSize: 14, // Label size for mobile
+                color: Colors.grey[700],
+              ),
+            ),
           ],
         ),
         
@@ -227,36 +223,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Widget _buildSocialLoginButtons() {
-    return Column(
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        // Google Login
-        OutlinedButton.icon(
+        // Facebook Login - Mobile Optimized
+        MobileSocialButton(
+          icon: Icons.facebook,
+          backgroundColor: const Color(0xFF1877F2),
+          iconColor: Colors.white,
+          tooltip: 'Login with Facebook',
           onPressed: () {
-            // TODO: Implement Google login
-            Helpers.showWarningSnackBar(context, 'Google login coming soon!');
+            Helpers.showWarningSnackBar(context, 'Facebook login coming soon!');
           },
-          icon: const Icon(Icons.g_mobiledata, color: AppColors.google),
-          label: const Text(AppStrings.loginWithGoogle),
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-          ),
         ),
         
-        const SizedBox(height: 12),
+        // Google Login - Mobile Optimized
+        MobileSocialButton(
+          icon: Icons.g_mobiledata,
+          backgroundColor: Colors.white,
+          iconColor: const Color(0xFF4285F4),
+          tooltip: 'Login with Google',
+          onPressed: () {
+            Helpers.showWarningSnackBar(context, 'Google login coming soon!');
+          },
+        ),
         
-        // Apple Login (iOS only)
-        if (Helpers.isIOS)
-          OutlinedButton.icon(
-            onPressed: () {
-              // TODO: Implement Apple login
-              Helpers.showWarningSnackBar(context, 'Apple login coming soon!');
-            },
-            icon: const Icon(Icons.apple, color: AppColors.black),
-            label: const Text(AppStrings.loginWithApple),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-            ),
-          ),
+        // LinkedIn Login - Mobile Optimized
+        MobileSocialButton(
+          icon: Icons.business_center,
+          backgroundColor: const Color(0xFF0A66C2),
+          iconColor: Colors.white,
+          tooltip: 'Login with LinkedIn',
+          onPressed: () {
+            Helpers.showWarningSnackBar(context, 'LinkedIn login coming soon!');
+          },
+        ),
       ],
     );
   }
@@ -267,7 +268,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       children: [
         Text(
           AppStrings.dontHaveAccount,
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            fontSize: 14, // Label size for mobile
+          ),
         ),
         TextButton(
           onPressed: () {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:country_picker/country_picker.dart';
 
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_colors.dart';
@@ -8,7 +9,7 @@ import '../../../core/routes/route_names.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/utils/helpers.dart';
 import '../../providers/auth_provider.dart';
-import '../../widgets/custom_button.dart';
+import '../../widgets/mobile_optimized_button.dart';
 import '../../widgets/custom_text_field.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
@@ -20,24 +21,24 @@ class RegisterScreen extends ConsumerStatefulWidget {
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _firstNameController = TextEditingController();
-  final _lastNameController = TextEditingController();
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
+  final _countryController = TextEditingController();
+  Country? _selectedCountry;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  bool _acceptTerms = false;
 
   @override
   void dispose() {
-    _firstNameController.dispose();
-    _lastNameController.dispose();
+    _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
+    _countryController.dispose();
     super.dispose();
   }
 
@@ -57,75 +58,96 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text(AppStrings.register),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.pop(),
-        ),
-      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Header
+                const SizedBox(height: 40),
+                
+                // Logo
                 _buildHeader(),
                 
                 const SizedBox(height: 32),
                 
-                // First Name Field
-                CustomTextField(
-                  controller: _firstNameController,
-                  label: AppStrings.firstName,
-                  hint: 'Enter your first name',
-                  prefixIcon: Icons.person_outlined,
-                  validator: Validators.name,
-                  enabled: !authState.isLoading,
-                  textCapitalization: TextCapitalization.words,
+                // Name Field
+                Text(
+                  'Name',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
                 ),
-                
-                const SizedBox(height: 16),
-                
-                // Last Name Field
+                const SizedBox(height: 8),
                 CustomTextField(
-                  controller: _lastNameController,
-                  label: AppStrings.lastName,
-                  hint: 'Enter your last name',
+                  controller: _nameController,
+                  hint: 'Enter Full Name',
                   prefixIcon: Icons.person_outlined,
-                  validator: Validators.name,
-                  enabled: !authState.isLoading,
-                  textCapitalization: TextCapitalization.words,
+                  validator: (value) => Validators.required(value, 'Name'),
+                  enabled: !ref.watch(authProvider).isLoading,
                 ),
                 
                 const SizedBox(height: 16),
                 
                 // Email Field
-                EmailTextField(
+                Text(
+                  'Email',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
+                ),
+                const SizedBox(height: 8),
+                CustomTextField(
                   controller: _emailController,
+                  hint: 'Enter your Email',
+                  keyboardType: TextInputType.emailAddress,
+                  prefixIcon: Icons.email_outlined,
                   validator: Validators.email,
-                  enabled: !authState.isLoading,
+                  enabled: !ref.watch(authProvider).isLoading,
                 ),
                 
                 const SizedBox(height: 16),
                 
                 // Phone Field
-                PhoneTextField(
+                Text(
+                  'Number',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
+                ),
+                const SizedBox(height: 8),
+                CustomTextField(
                   controller: _phoneController,
-                  validator: Validators.phoneNumber,
-                  enabled: !authState.isLoading,
+                  hint: 'Enter your Phone Number',
+                  keyboardType: TextInputType.phone,
+                  prefixIcon: Icons.phone_outlined,
+                  validator: (value) => Validators.required(value, 'Phone number'),
+                  enabled: !ref.watch(authProvider).isLoading,
                 ),
                 
                 const SizedBox(height: 16),
                 
                 // Password Field
+                Text(
+                  'Password',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
+                ),
+                const SizedBox(height: 8),
                 CustomTextField(
                   controller: _passwordController,
-                  label: AppStrings.password,
-                  hint: 'Enter your password',
+                  hint: 'Enter your Password',
                   obscureText: _obscurePassword,
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
@@ -139,16 +161,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     },
                   ),
                   validator: Validators.password,
-                  enabled: !authState.isLoading,
+                  enabled: !ref.watch(authProvider).isLoading,
                 ),
                 
                 const SizedBox(height: 16),
                 
                 // Confirm Password Field
+                Text(
+                  'Password',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
+                ),
+                const SizedBox(height: 8),
                 CustomTextField(
                   controller: _confirmPasswordController,
-                  label: AppStrings.confirmPassword,
-                  hint: 'Confirm your password',
+                  hint: 'Confirm your Password',
                   obscureText: _obscureConfirmPassword,
                   prefixIcon: Icons.lock_outlined,
                   suffixIcon: IconButton(
@@ -165,34 +195,45 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     value,
                     _passwordController.text,
                   ),
-                  enabled: !authState.isLoading,
+                  enabled: !ref.watch(authProvider).isLoading,
                 ),
                 
                 const SizedBox(height: 16),
                 
-                // Terms and Conditions
-                _buildTermsAndConditions(),
+                // Country Dropdown Field
+                Text(
+                  'Country',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey[700],
+                    fontSize: 16, // Primary text size for mobile
+                  ),
+                ),
+                const SizedBox(height: 8),
+                _buildCountryDropdown(),
+                if (_selectedCountry == null && _formKey.currentState?.validate() == false)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8, left: 12),
+                    child: Text(
+                      'Please select a country',
+                      style: TextStyle(
+                        color: Colors.red.shade700,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
                 
                 const SizedBox(height: 32),
                 
                 // Register Button
-                CustomButton(
-                  text: AppStrings.createAccount,
-                  onPressed: authState.isLoading || !_acceptTerms ? null : _handleRegister,
+                MobileOptimizedButton(
+                  text: 'SignUp',
+                  onPressed: authState.isLoading ? null : _handleRegister,
                   isLoading: authState.isLoading,
+                  isPrimary: true,
                 ),
                 
                 const SizedBox(height: 24),
-                
-                // Divider
-                _buildDivider(),
-                
-                const SizedBox(height: 24),
-                
-                // Social Login Buttons
-                _buildSocialLoginButtons(),
-                
-                const SizedBox(height: 32),
                 
                 // Login Link
                 _buildLoginLink(),
@@ -207,127 +248,80 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget _buildHeader() {
     return Column(
       children: [
-        Text(
-          'Create Account',
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+        // Travelify Logo
+        Container(
+          width: 100,
+          height: 100,
+          child: Image.asset(
+            'assets/images/logo.png',
+            fit: BoxFit.contain,
           ),
         ),
         
-        const SizedBox(height: 8),
-        
-        Text(
-          'Sign up to get started with ${AppStrings.appName}',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppColors.textSecondary,
-          ),
-          textAlign: TextAlign.center,
-        ),
+        const SizedBox(height: 24),
       ],
     );
   }
 
-  Widget _buildTermsAndConditions() {
-    return Row(
-      children: [
-        Checkbox(
-          value: _acceptTerms,
-          onChanged: (value) {
+  Widget _buildCountryDropdown() {
+    return GestureDetector(
+      onTap: () {
+        showCountryPicker(
+          context: context,
+          showPhoneCode: false,
+          onSelect: (Country country) {
             setState(() {
-              _acceptTerms = value ?? false;
+              _selectedCountry = country;
+              _countryController.text = country.name;
             });
           },
-          activeColor: AppColors.primary,
-        ),
-        Expanded(
-          child: Wrap(
-            children: [
-              const Text('I agree to the '),
-              GestureDetector(
-                onTap: () {
-                  // TODO: Navigate to terms of service
-                  Helpers.showWarningSnackBar(context, 'Terms of Service coming soon!');
-                },
-                child: const Text(
-                  AppStrings.termsOfService,
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
+          countryListTheme: CountryListThemeData(
+            borderRadius: BorderRadius.circular(12),
+            inputDecoration: InputDecoration(
+              hintText: 'Search country',
+              prefixIcon: const Icon(Icons.search),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: Colors.grey.shade300),
               ),
-              const Text(' and '),
-              GestureDetector(
-                onTap: () {
-                  // TODO: Navigate to privacy policy
-                  Helpers.showWarningSnackBar(context, 'Privacy Policy coming soon!');
-                },
-                child: const Text(
-                  AppStrings.privacyPolicy,
-                  style: TextStyle(
-                    color: AppColors.primary,
-                    decoration: TextDecoration.underline,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDivider() {
-    return Row(
-      children: [
-        const Expanded(child: Divider()),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Text(
-            'OR',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
             ),
           ),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(12),
         ),
-        const Expanded(child: Divider()),
-      ],
-    );
-  }
-
-  Widget _buildSocialLoginButtons() {
-    return Column(
-      children: [
-        // Google Register
-        OutlinedButton.icon(
-          onPressed: () {
-            // TODO: Implement Google register
-            Helpers.showWarningSnackBar(context, 'Google registration coming soon!');
-          },
-          icon: const Icon(Icons.g_mobiledata, color: AppColors.google),
-          label: const Text('Sign up with Google'),
-          style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-          ),
-        ),
-        
-        const SizedBox(height: 12),
-        
-        // Apple Register (iOS only)
-        if (Helpers.isIOS)
-          OutlinedButton.icon(
-            onPressed: () {
-              // TODO: Implement Apple register
-              Helpers.showWarningSnackBar(context, 'Apple registration coming soon!');
-            },
-            icon: const Icon(Icons.apple, color: AppColors.black),
-            label: const Text('Sign up with Apple'),
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Row(
+          children: [
+            Icon(
+              Icons.public,
+              size: 18,
+              color: Colors.grey.shade600,
             ),
-          ),
-      ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                _selectedCountry != null 
+                    ? '${_selectedCountry!.flagEmoji} ${_selectedCountry!.name}'
+                    : 'Confirm your Country',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: _selectedCountry != null 
+                      ? Colors.black87 
+                      : Colors.grey.shade500,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_drop_down,
+              color: Colors.grey.shade600,
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -335,17 +329,24 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          AppStrings.alreadyHaveAccount,
-          style: Theme.of(context).textTheme.bodyMedium,
+        const Text(
+          'Already have an account? ',
+          style: TextStyle(
+            fontSize: 14,
+            color: Colors.grey,
+          ),
         ),
-        TextButton(
-          onPressed: () {
-            context.pop();
+        GestureDetector(
+          onTap: () {
+            context.go(RouteNames.login);
           },
           child: const Text(
-            AppStrings.login,
-            style: TextStyle(fontWeight: FontWeight.w600),
+            'Login',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF2E86AB),
+            ),
           ),
         ),
       ],
@@ -357,28 +358,28 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       return;
     }
 
-    if (!_acceptTerms) {
-      Helpers.showErrorSnackBar(
-        context,
-        'Please accept the terms and conditions to continue',
-      );
+    if (_selectedCountry == null) {
+      Helpers.showErrorSnackBar(context, 'Please select a country');
       return;
     }
 
     Helpers.hideKeyboard(context);
 
     final userData = {
-      'first_name': _firstNameController.text.trim(),
-      'last_name': _lastNameController.text.trim(),
+      'firstName': _nameController.text.trim().split(' ').first,
+      'lastName': _nameController.text.trim().split(' ').length > 1 
+          ? _nameController.text.trim().split(' ').last 
+          : '',
       'email': _emailController.text.trim(),
-      'phone_number': _phoneController.text.trim(),
+      'phoneNumber': _phoneController.text.trim(),
       'password': _passwordController.text,
+      'country': _selectedCountry!.name,
     };
 
     final success = await ref.read(authProvider.notifier).register(userData);
 
     if (success) {
-      Helpers.showSuccessSnackBar(context, AppStrings.registrationSuccessful);
+      Helpers.showSuccessSnackBar(context, 'Registration successful!');
     }
   }
 }
