@@ -1,0 +1,3 @@
+"""
+Bookings Tests Package
+"""

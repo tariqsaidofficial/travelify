@@ -1,0 +1,16 @@
+# TODO: Configure Docker Compose for development environment
+#
+# Services to configure:
+# - [ ] PostgreSQL database service
+# - [ ] Redis cache service
+# - [ ] Django backend service
+# - [ ] Celery worker service
+# - [ ] Celery beat service (for scheduled tasks)
+#
+# Configuration tasks:
+# - [ ] Set up volumes for persistent data
+# - [ ] Configure network between services
+# - [ ] Set environment variables
+# - [ ] Configure ports mapping
+# - [ ] Set up health checks
+# - [ ] Configure restart policies

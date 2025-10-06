@@ -272,7 +272,7 @@ travelify_app/
 ### 4.2 هيكل Backend (Django)
 
 ```
-travelify_backend/
+backend/
 ├── manage.py
 ├── requirements.txt
 ├── .env.example
