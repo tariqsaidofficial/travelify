@@ -21,8 +21,12 @@
   
   <br/>
   
+  <img src="docs/App%20Screenshot%20.jpg" alt="Travelify App Screenshot" width="100%">
+  
+  <br/>
+  
   <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on App Store" height="80"></a>
-  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="80"></a>
+  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="40"></a>
   
 </div>
 
