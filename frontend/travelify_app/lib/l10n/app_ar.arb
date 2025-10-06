@@ -1,0 +1,87 @@
+{
+  "@@locale": "ar",
+  "appName": "ترافيلي",
+  "@appName": {
+    "description": "اسم التطبيق"
+  },
+  
+  "welcome": "مرحباً",
+  "@welcome": {
+    "description": "رسالة الترحيب"
+  },
+  
+  "login": "تسجيل الدخول",
+  "@login": {
+    "description": "نص زر تسجيل الدخول"
+  },
+  
+  "register": "إنشاء حساب",
+  "@register": {
+    "description": "نص زر إنشاء الحساب"
+  },
+  
+  "email": "البريد الإلكتروني",
+  "@email": {
+    "description": "تسمية حقل البريد الإلكتروني"
+  },
+  
+  "password": "كلمة المرور",
+  "@password": {
+    "description": "تسمية حقل كلمة المرور"
+  },
+  
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "@forgotPassword": {
+    "description": "نص رابط نسيان كلمة المرور"
+  },
+  
+  "hotels": "الفنادق",
+  "@hotels": {
+    "description": "عنوان قسم الفنادق"
+  },
+  
+  "bookings": "الحجوزات",
+  "@bookings": {
+    "description": "عنوان قسم الحجوزات"
+  },
+  
+  "profile": "الملف الشخصي",
+  "@profile": {
+    "description": "عنوان قسم الملف الشخصي"
+  },
+  
+  "settings": "الإعدادات",
+  "@settings": {
+    "description": "عنوان قسم الإعدادات"
+  },
+  
+  "loading": "جاري التحميل...",
+  "@loading": {
+    "description": "نص مؤشر التحميل"
+  },
+  
+  "error": "خطأ",
+  "@error": {
+    "description": "رسالة خطأ عامة"
+  },
+  
+  "success": "نجح",
+  "@success": {
+    "description": "رسالة نجاح عامة"
+  },
+  
+  "cancel": "إلغاء",
+  "@cancel": {
+    "description": "نص زر الإلغاء"
+  },
+  
+  "save": "حفظ",
+  "@save": {
+    "description": "نص زر الحفظ"
+  },
+  
+  "search": "بحث",
+  "@search": {
+    "description": "نص البحث"
+  }
+}
