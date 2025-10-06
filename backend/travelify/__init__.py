@@ -1,7 +1,11 @@
 """
 Travelify Configuration Package
-
-TODO:
-- [ ] Configure Celery app initialization
-- [ ] Set up shared configuration utilities
 """
+
+# Import Celery app if available
+try:
+    from .celery import app as celery_app
+    __all__ = ('celery_app',)
+except ImportError:
+    # Celery not configured yet
+    pass

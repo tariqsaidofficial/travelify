@@ -1,11 +1,6 @@
 #!/usr/bin/env python
 """
 Django's command-line utility for administrative tasks.
-
-TODO:
-- [ ] Configure settings module path
-- [ ] Add custom management commands
-- [ ] Set up environment variables
 """
 import os
 import sys
@@ -13,7 +8,6 @@ import sys
 
 def main():
     """Run administrative tasks."""
-    # TODO: Update settings path to match project structure
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'travelify.settings.development')
     try:
         from django.core.management import execute_from_command_line
