@@ -19,12 +19,10 @@
   
   [View Demo](https://github.com/tariqsaidofficial/travelify#readme) | [Documentation](/docs/travelify_technical_doc.md) | [Report Bug](https://github.com/tariqsaidofficial/travelify/issues) | [Request Feature](https://github.com/tariqsaidofficial/travelify/issues/new)
   
-  <img src="docs/App Screenshot.jpg" alt="Travelify App Screenshot" width="800">
-  
   <br/>
   
-  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on App Store" height="60"></a>
-  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="60"></a>
+  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on App Store" height="80"></a>
+  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="80"></a>
   
 </div>
 
