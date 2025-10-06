@@ -1,43 +1,77 @@
 <div align="center">
   <img src="docs/logo.png" alt="Travelify Logo" width="200">
+  
+  # Travelify - Comprehensive Travel Platform
+  
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+  [![Flutter](https://img.shields.io/badge/Flutter-3.0.0+-blue.svg?logo=flutter)](https://flutter.dev/)
+  [![Django](https://img.shields.io/badge/Django-4.2+-green.svg?logo=django)](https://www.djangoproject.com/)
+  [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg?logo=python)](https://www.python.org/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue.svg?logo=postgresql)](https://www.postgresql.org/)
+  
+  [![Android](https://img.shields.io/badge/Android-v0.0.0-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
+  [![iOS](https://img.shields.io/badge/iOS-v0.0.0-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
+  [![Status](https://img.shields.io/badge/Status-In%20Development-orange)](https://github.com/tariqsaidofficial/travelify)
+  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/tariqsaidofficial/travelify/pulls)
+  
+  ### An integrated mobile application that combines travel services (hotel booking), e-commerce, and digital services in one platform.
+  
+  [View Demo](https://github.com/tariqsaidofficial/travelify#readme) | [Documentation](/docs/travelify_technical_doc.md) | [Report Bug](https://github.com/tariqsaidofficial/travelify/issues) | [Request Feature](https://github.com/tariqsaidofficial/travelify/issues/new)
+  
+  <img src="docs/App Screenshot.jpg" alt="Travelify App Screenshot" width="800">
+  
+  <br/>
+  
+  <a href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1610841600" alt="Download on App Store" height="50"></a>
+  <a href="#"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="73"></a>
+  
 </div>
 
-# Travelify - Comprehensive Travel Platform
+---
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Flutter](https://img.shields.io/badge/Flutter-3.0.0+-blue.svg?logo=flutter)](https://flutter.dev/)
-[![Django](https://img.shields.io/badge/Django-4.2+-green.svg?logo=django)](https://www.djangoproject.com/)
-[![Python](https://img.shields.io/badge/Python-3.9+-blue.svg?logo=python)](https://www.python.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue.svg?logo=postgresql)](https://www.postgresql.org/)
+## ✨ Features
 
-> An integrated mobile application that combines travel services (hotel booking), e-commerce, and digital services in one platform.
+- 🏨 **Hotel Booking** - Search and book hotels worldwide with real-time availability
+- 🛍️ **E-commerce** - Purchase digital products and services seamlessly
+- 🔐 **User Authentication** - Secure login and registration with JWT
+- 🌍 **Multi-language Support** - Including RTL support for Arabic
+- 📱 **Cross-platform** - Works on both Android and iOS
+- ⭐ **Loyalty Program** - Earn points and get rewards
+- 💳 **Multiple Payment Options** - Stripe, PayPal, and more
+- 🔔 **Real-time Notifications** - Stay updated with push notifications
 
-[View Demo](https://github.com/tariqsaidofficial/travelify#readme) | [Documentation](/docs/travelify_technical_doc.md) | [Report Bug](https://github.com/tariqsaidofficial/travelify/issues) | [Request Feature](https://github.com/tariqsaidofficial/travelify/issues/new)
-
-## Features
-
-- **Hotel Booking** - Search and book hotels worldwide
-- **E-commerce** - Purchase digital products and services
-- **User Authentication** - Secure login and registration
-- **Multi-language Support** - Including RTL support for Arabic
-- **Cross-platform** - Works on both Android and iOS
-
-## Tech Stack
+## 🛠 Tech Stack
 
 ### Frontend
 - **Framework**: Flutter 3.0.0+
 - **State Management**: Provider/Riverpod
 - **UI**: Material Design & Cupertino
 - **Local Storage**: Hive/Shared Preferences
+- **API Communication**: Dio/HTTP
 
 ### Backend
 - **Framework**: Django REST Framework
 - **Database**: PostgreSQL
-- **Authentication**: JWT
+- **Authentication**: JWT (Simple JWT)
 - **Caching**: Redis
 - **Task Queue**: Celery
+- **Payment Integration**: Stripe, PayPal
+- **Cloud Storage**: AWS S3
 
-## Prerequisites
+## 📊 Project Status
+
+This project is currently in **active development** (v0.0.0). The backend structure is complete with 7 Django apps and 105+ Python files. Frontend development is in progress.
+
+### Current Progress
+- ✅ Backend architecture and structure
+- ✅ Django apps setup (accounts, hotels, bookings, commerce, payments, loyalty, notifications)
+- ✅ Core utilities and configurations
+- ✅ Docker setup
+- 🔄 API implementation (In Progress)
+- 🔄 Flutter UI development (In Progress)
+- ⏳ Testing and deployment (Planned)
+
+## 📋 Prerequisites
 
 - Flutter SDK 3.0.0+
 - Python 3.9+
