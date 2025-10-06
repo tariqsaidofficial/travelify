@@ -13,6 +13,7 @@
   [![iOS](https://img.shields.io/badge/iOS-v0.0.0-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
   [![Status](https://img.shields.io/badge/Status-In%20Development-orange)](https://github.com/tariqsaidofficial/travelify)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/tariqsaidofficial/travelify/pulls)
+  [![GitHub stars](https://img.shields.io/github/stars/tariqsaidofficial/travelify?style=social)](https://github.com/tariqsaidofficial/travelify/stargazers)
   
   ### An integrated mobile application that combines travel services (hotel booking), e-commerce, and digital services in one platform.
   
@@ -22,8 +23,8 @@
   
   <br/>
   
-  <a href="#"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1610841600" alt="Download on App Store" height="50"></a>
-  <a href="#"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="73"></a>
+  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on App Store" height="60"></a>
+  <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play" height="60"></a>
   
 </div>
 
