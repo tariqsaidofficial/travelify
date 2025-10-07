@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 class MobileOptimizedButton extends StatelessWidget {
 
   const MobileOptimizedButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.isPrimary = true,
@@ -100,12 +99,8 @@ class MobileOptimizedButton extends StatelessWidget {
 class MobileSocialButton extends StatelessWidget {
 
   const MobileSocialButton({
-    super.key,
-    required this.icon,
-    required this.backgroundColor,
-    required this.iconColor,
+    required this.icon, required this.backgroundColor, required this.iconColor, required this.tooltip, super.key,
     this.onPressed,
-    required this.tooltip,
   });
   final IconData icon;
   final Color backgroundColor;

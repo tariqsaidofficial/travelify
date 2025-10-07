@@ -6,8 +6,7 @@ import '../../../../data/models/hotel_model.dart';
 class HotelCard extends StatelessWidget {
 
   const HotelCard({
-    super.key,
-    required this.hotel,
+    required this.hotel, super.key,
     this.onTap,
     this.onFavorite,
     this.isFavorite = false,

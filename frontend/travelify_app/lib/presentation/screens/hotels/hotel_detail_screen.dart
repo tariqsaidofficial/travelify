@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class HotelDetailScreen extends ConsumerWidget {
   
   const HotelDetailScreen({
-    super.key,
-    required this.hotelId,
+    required this.hotelId, super.key,
   });
   final String hotelId;
 

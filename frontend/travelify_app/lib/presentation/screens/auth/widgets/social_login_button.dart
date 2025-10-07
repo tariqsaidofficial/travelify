@@ -4,10 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class SocialLoginButton extends StatelessWidget {
 
   const SocialLoginButton({
-    super.key,
-    required this.text,
-    required this.iconPath,
-    required this.onPressed,
+    required this.text, required this.iconPath, required this.onPressed, super.key,
     this.backgroundColor = Colors.white,
     this.textColor = AppColors.textPrimary,
     this.borderColor = AppColors.border,
@@ -59,8 +56,7 @@ class SocialLoginButton extends StatelessWidget {
 class GoogleLoginButton extends StatelessWidget {
 
   const GoogleLoginButton({
-    super.key,
-    required this.onPressed,
+    required this.onPressed, super.key,
   });
   final VoidCallback onPressed;
 
@@ -77,8 +73,7 @@ class GoogleLoginButton extends StatelessWidget {
 class FacebookLoginButton extends StatelessWidget {
 
   const FacebookLoginButton({
-    super.key,
-    required this.onPressed,
+    required this.onPressed, super.key,
   });
   final VoidCallback onPressed;
 
@@ -98,8 +93,7 @@ class FacebookLoginButton extends StatelessWidget {
 class AppleLoginButton extends StatelessWidget {
 
   const AppleLoginButton({
-    super.key,
-    required this.onPressed,
+    required this.onPressed, super.key,
   });
   final VoidCallback onPressed;
 

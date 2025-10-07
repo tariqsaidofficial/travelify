@@ -147,11 +147,8 @@ class ProductCategoryModel extends Equatable {
     required this.id,
     required this.name,
     required this.description,
-    this.icon,
+    required this.isActive, required this.createdAt, required this.updatedAt, this.icon,
     this.parentId,
-    required this.isActive,
-    required this.createdAt,
-    required this.updatedAt,
   });
 
   factory ProductCategoryModel.fromJson(Map<String, dynamic> json) {
@@ -232,9 +229,7 @@ class OrderModel extends Equatable {
     required this.totalAmount,
     required this.status,
     required this.paymentMethod,
-    this.paymentId,
-    required this.createdAt,
-    required this.updatedAt,
+    required this.createdAt, required this.updatedAt, this.paymentId,
   });
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {

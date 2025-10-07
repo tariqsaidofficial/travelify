@@ -17,8 +17,8 @@ class MockAuthRepository extends Mock implements AuthRepository {
     loyaltyPoints: 100,
     preferredLanguage: 'en',
     preferredCurrency: 'USD',
-    createdAt: DateTime(2023, 1),
-    updatedAt: DateTime(2023, 1),
+    createdAt: DateTime(2023),
+    updatedAt: DateTime(2023),
   );
 
   @override

@@ -4,12 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class QuickActionCard extends StatelessWidget {
 
   const QuickActionCard({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    required this.color,
-    required this.onTap,
+    required this.icon, required this.title, required this.subtitle, required this.color, required this.onTap, super.key,
   });
   final IconData icon;
   final String title;

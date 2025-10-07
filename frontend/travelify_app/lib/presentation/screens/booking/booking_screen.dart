@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class BookingScreen extends ConsumerWidget {
   
   const BookingScreen({
-    super.key,
-    required this.hotelId,
+    required this.hotelId, super.key,
   });
   final String hotelId;
 
@@ -25,8 +24,7 @@ class BookingScreen extends ConsumerWidget {
 class BookingDetailScreen extends ConsumerWidget {
   
   const BookingDetailScreen({
-    super.key,
-    required this.bookingId,
+    required this.bookingId, super.key,
   });
   final String bookingId;
 

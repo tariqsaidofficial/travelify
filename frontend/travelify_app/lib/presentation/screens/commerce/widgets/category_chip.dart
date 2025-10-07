@@ -5,10 +5,7 @@ import '../../../../data/models/product_model.dart';
 class CategoryChip extends StatelessWidget {
 
   const CategoryChip({
-    super.key,
-    required this.category,
-    required this.isSelected,
-    required this.onTap,
+    required this.category, required this.isSelected, required this.onTap, super.key,
   });
   final CategoryModel category;
   final bool isSelected;

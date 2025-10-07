@@ -6,8 +6,7 @@ import '../../../../data/models/booking_model.dart';
 class BookingCard extends StatelessWidget {
 
   const BookingCard({
-    super.key,
-    required this.booking,
+    required this.booking, super.key,
     this.onTap,
     this.onCancel,
     this.showCancelButton = true,

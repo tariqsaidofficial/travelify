@@ -7,8 +7,7 @@ enum ButtonSize { small, medium, large }
 class CustomButton extends StatelessWidget {
 
   const CustomButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.type = ButtonType.primary,
@@ -234,8 +233,7 @@ class CustomButton extends StatelessWidget {
 class PrimaryButton extends StatelessWidget {
 
   const PrimaryButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.icon,
@@ -265,8 +263,7 @@ class PrimaryButton extends StatelessWidget {
 class SecondaryButton extends StatelessWidget {
 
   const SecondaryButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.icon,
@@ -297,8 +294,7 @@ class SecondaryButton extends StatelessWidget {
 class OutlinedCustomButton extends StatelessWidget {
 
   const OutlinedCustomButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.icon,
@@ -329,8 +325,7 @@ class OutlinedCustomButton extends StatelessWidget {
 class TextCustomButton extends StatelessWidget {
 
   const TextCustomButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.icon,

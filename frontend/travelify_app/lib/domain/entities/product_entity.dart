@@ -13,9 +13,7 @@ class ProductEntity extends Equatable {
     required this.stockQuantity,
     required this.rating,
     required this.reviewCount,
-    this.specifications,
-    required this.tags,
-    required this.createdAt,
+    required this.tags, required this.createdAt, this.specifications,
     this.updatedAt,
   });
   final String id;
@@ -67,9 +65,7 @@ class CategoryEntity extends Equatable {
     required this.name,
     required this.description,
     required this.iconUrl,
-    this.parentId,
-    required this.isActive,
-    required this.sortOrder,
+    required this.isActive, required this.sortOrder, this.parentId,
   });
   final String id;
   final String name;

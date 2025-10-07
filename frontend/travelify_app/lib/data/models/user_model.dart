@@ -7,16 +7,8 @@ class UserModel extends Equatable {
     required this.email,
     required this.firstName,
     required this.lastName,
-    this.phoneNumber,
-    required this.role,
-    required this.isVerified,
-    required this.isActive,
-    required this.loyaltyPoints,
+    required this.role, required this.isVerified, required this.isActive, required this.loyaltyPoints, required this.preferredLanguage, required this.preferredCurrency, required this.createdAt, required this.updatedAt, this.phoneNumber,
     this.profilePicture,
-    required this.preferredLanguage,
-    required this.preferredCurrency,
-    required this.createdAt,
-    required this.updatedAt,
     this.lastLogin,
   });
 

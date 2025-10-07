@@ -5,10 +5,8 @@ import '../../../../core/utils/formatters.dart';
 class DatePickerWidget extends StatelessWidget {
 
   const DatePickerWidget({
-    super.key,
-    required this.label,
+    required this.label, required this.onTap, super.key,
     this.selectedDate,
-    required this.onTap,
     this.firstDate,
     this.lastDate,
     this.errorText,
@@ -90,11 +88,9 @@ class DatePickerWidget extends StatelessWidget {
 class DateRangePickerWidget extends StatelessWidget {
 
   const DateRangePickerWidget({
-    super.key,
+    required this.onCheckInChanged, required this.onCheckOutChanged, super.key,
     this.checkInDate,
     this.checkOutDate,
-    required this.onCheckInChanged,
-    required this.onCheckOutChanged,
     this.errorText,
   });
   final DateTime? checkInDate;

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/models/hotel_model.dart';
-import '../../data/repositories/hotel_repository.dart';
 import '../../core/network/api_client.dart';
 import '../../core/network/network_info.dart';
+import '../../data/models/hotel_model.dart';
+import '../../data/repositories/hotel_repository.dart';
 
 // Repository provider
 final hotelRepositoryProvider = Provider<HotelRepositoryImpl>((ref) {

@@ -4,10 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class FilterChipWidget extends StatelessWidget {
 
   const FilterChipWidget({
-    super.key,
-    required this.label,
-    required this.isSelected,
-    required this.onTap,
+    required this.label, required this.isSelected, required this.onTap, super.key,
     this.icon,
   });
   final String label;

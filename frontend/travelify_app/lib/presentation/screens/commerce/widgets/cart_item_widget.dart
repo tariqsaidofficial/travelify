@@ -7,8 +7,7 @@ import '../../../providers/cart_provider.dart';
 class CartItemWidget extends StatelessWidget {
 
   const CartItemWidget({
-    super.key,
-    required this.cartItem,
+    required this.cartItem, super.key,
     this.onIncrease,
     this.onDecrease,
     this.onRemove,

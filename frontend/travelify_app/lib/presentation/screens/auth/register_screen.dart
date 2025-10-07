@@ -1,16 +1,14 @@
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:country_picker/country_picker.dart';
 
-import '../../../core/constants/app_strings.dart';
-import '../../../core/constants/app_colors.dart';
 import '../../../core/routes/route_names.dart';
-import '../../../core/utils/validators.dart';
 import '../../../core/utils/helpers.dart';
+import '../../../core/utils/validators.dart';
 import '../../providers/auth_provider.dart';
-import '../../widgets/mobile_optimized_button.dart';
 import '../../widgets/custom_text_field.dart';
+import '../../widgets/mobile_optimized_button.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});

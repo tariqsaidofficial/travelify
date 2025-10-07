@@ -1,7 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/errors/exceptions.dart';
 import '../models/product_model.dart';
 import '../services/api_service.dart';
-import '../../core/errors/exceptions.dart';
 
 abstract class ProductRepository {
   Future<List<ProductModel>> getProducts({int page = 1, int limit = 20});

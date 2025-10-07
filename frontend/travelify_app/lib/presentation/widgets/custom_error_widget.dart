@@ -44,7 +44,7 @@ class CustomErrorWidget extends StatelessWidget {
   }) {
     return CustomErrorWidget(
       title: '${itemName ?? 'Content'} Not Found',
-      message: 'The ${itemName?.toLowerCase() ?? 'content'} you\'re looking for doesn\'t exist or has been moved.',
+      message: "The ${itemName?.toLowerCase() ?? 'content'} you're looking for doesn't exist or has been moved.",
       actionText: 'Go Back',
       onAction: onGoBack,
       icon: Icons.search_off,
@@ -166,8 +166,7 @@ class CustomErrorWidget extends StatelessWidget {
 class CompactErrorWidget extends StatelessWidget {
 
   const CompactErrorWidget({
-    super.key,
-    required this.message,
+    required this.message, super.key,
     this.onRetry,
     this.icon,
   });
@@ -212,8 +211,7 @@ class CompactErrorWidget extends StatelessWidget {
 class ErrorBanner extends StatelessWidget {
 
   const ErrorBanner({
-    super.key,
-    required this.message,
+    required this.message, super.key,
     this.onDismiss,
     this.onAction,
     this.actionText,

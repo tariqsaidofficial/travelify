@@ -4,13 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class GuestSelectorWidget extends StatelessWidget {
 
   const GuestSelectorWidget({
-    super.key,
-    required this.adults,
-    required this.children,
-    required this.rooms,
-    required this.onAdultsChanged,
-    required this.onChildrenChanged,
-    required this.onRoomsChanged,
+    required this.adults, required this.children, required this.rooms, required this.onAdultsChanged, required this.onChildrenChanged, required this.onRoomsChanged, super.key,
     this.maxGuests = 10,
     this.maxRooms = 5,
   });

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
-import 'package:travelify_app/presentation/screens/auth/login_screen.dart';
-import 'package:travelify_app/presentation/providers/auth_provider.dart';
 import 'package:travelify_app/data/repositories/auth_repository.dart';
+import 'package:travelify_app/presentation/providers/auth_provider.dart';
+import 'package:travelify_app/presentation/screens/auth/login_screen.dart';
 
 import '../mocks/mock_auth_repository.dart';
 

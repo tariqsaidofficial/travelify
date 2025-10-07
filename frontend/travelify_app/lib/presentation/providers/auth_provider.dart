@@ -1,11 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/network/api_client.dart';
+import '../../core/network/network_info.dart';
 import '../../data/models/user_model.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/services/storage_service.dart';
-import '../../core/network/api_client.dart';
-import '../../core/network/network_info.dart';
 
 // Repository provider
 final authRepositoryProvider = Provider<AuthRepository>((ref) {

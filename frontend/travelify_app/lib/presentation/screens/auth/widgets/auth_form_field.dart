@@ -4,8 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class AuthFormField extends StatelessWidget {
 
   const AuthFormField({
-    super.key,
-    required this.label,
+    required this.label, super.key,
     this.hint,
     this.controller,
     this.validator,

@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 class ProductDetailScreen extends ConsumerWidget {
   
   const ProductDetailScreen({
-    super.key,
-    required this.productId,
+    required this.productId, super.key,
   });
   final String productId;
 

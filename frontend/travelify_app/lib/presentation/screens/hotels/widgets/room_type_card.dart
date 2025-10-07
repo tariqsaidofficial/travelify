@@ -7,8 +7,7 @@ import '../../../../data/models/hotel_model.dart';
 class RoomTypeCard extends StatelessWidget {
 
   const RoomTypeCard({
-    super.key,
-    required this.roomType,
+    required this.roomType, super.key,
     this.onTap,
     this.onBook,
     this.showBookButton = true,

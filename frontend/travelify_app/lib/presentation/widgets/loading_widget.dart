@@ -51,9 +51,7 @@ class LoadingWidget extends StatelessWidget {
 class LoadingOverlay extends StatelessWidget {
 
   const LoadingOverlay({
-    super.key,
-    required this.child,
-    required this.isLoading,
+    required this.child, required this.isLoading, super.key,
     this.message,
     this.backgroundColor,
   });
@@ -83,9 +81,7 @@ class LoadingOverlay extends StatelessWidget {
 class ShimmerLoading extends StatefulWidget {
 
   const ShimmerLoading({
-    super.key,
-    required this.child,
-    required this.isLoading,
+    required this.child, required this.isLoading, super.key,
     this.baseColor,
     this.highlightColor,
   });
@@ -176,8 +172,7 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
 class LoadingButton extends StatelessWidget {
 
   const LoadingButton({
-    super.key,
-    required this.text,
+    required this.text, super.key,
     this.onPressed,
     this.isLoading = false,
     this.backgroundColor,
@@ -234,9 +229,7 @@ class LoadingButton extends StatelessWidget {
 class PullToRefreshLoading extends StatelessWidget {
 
   const PullToRefreshLoading({
-    super.key,
-    required this.child,
-    required this.onRefresh,
+    required this.child, required this.onRefresh, super.key,
     this.color,
   });
   final Widget child;
@@ -256,9 +249,7 @@ class PullToRefreshLoading extends StatelessWidget {
 class SkeletonLoader extends StatelessWidget {
 
   const SkeletonLoader({
-    super.key,
-    required this.width,
-    required this.height,
+    required this.width, required this.height, super.key,
     this.borderRadius,
   });
   final double width;

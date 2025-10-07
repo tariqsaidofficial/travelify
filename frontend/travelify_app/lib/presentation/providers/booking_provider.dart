@@ -127,7 +127,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
   void setSelectedHotel(HotelModel hotel) {
     state = state.copyWith(
       selectedHotel: hotel,
-      error: null,
     );
   }
 
@@ -330,7 +329,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
   // Clear current booking
   void clearCurrentBooking() {
     state = state.copyWith(
-      selectedHotel: null,
       numGuests: 1,
       numRooms: 1,
     );

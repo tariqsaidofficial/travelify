@@ -293,9 +293,7 @@ class AuthenticationErrorWidget extends StatelessWidget {
 class EmptyStateWidget extends StatelessWidget {
 
   const EmptyStateWidget({
-    super.key,
-    required this.title,
-    required this.message,
+    required this.title, required this.message, super.key,
     this.icon = Icons.inbox_outlined,
     this.onAction,
     this.actionText,
@@ -359,8 +357,7 @@ class EmptyStateWidget extends StatelessWidget {
 class ErrorBoundary extends StatefulWidget {
 
   const ErrorBoundary({
-    super.key,
-    required this.child,
+    required this.child, super.key,
     this.errorWidgetBuilder,
   });
   final Widget child;

@@ -4,9 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 class ProfileMenuItem extends StatelessWidget {
 
   const ProfileMenuItem({
-    super.key,
-    required this.icon,
-    required this.title,
+    required this.icon, required this.title, super.key,
     this.subtitle,
     this.onTap,
     this.trailing,
