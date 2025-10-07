@@ -60,7 +60,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: Form(
             key: _formKey,
             child: Column(
@@ -230,7 +230,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   text: 'SignUp',
                   onPressed: authState.isLoading ? null : _handleRegister,
                   isLoading: authState.isLoading,
-                  isPrimary: true,
                 ),
                 
                 const SizedBox(height: 24),
@@ -249,7 +248,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return Column(
       children: [
         // Travelify Logo
-        Container(
+        SizedBox(
           width: 100,
           height: 100,
           child: Image.asset(
@@ -268,7 +267,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       onTap: () {
         showCountryPicker(
           context: context,
-          showPhoneCode: false,
           onSelect: (Country country) {
             setState(() {
               _selectedCountry = country;

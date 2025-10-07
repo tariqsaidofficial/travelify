@@ -51,7 +51,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0), // Following mobile guidelines
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24), // Following mobile guidelines
           child: Form(
             key: _formKey,
             child: Column(
@@ -110,7 +110,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   text: AppStrings.login,
                   onPressed: authState.isLoading ? null : _handleLogin,
                   isLoading: authState.isLoading,
-                  isPrimary: true,
                 ),
                 
                 const SizedBox(height: 24),
@@ -139,7 +138,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Column(
       children: [
         // Travelify Logo - using the correct logo
-        Container(
+        SizedBox(
           width: 120,
           height: 120,
           child: Image.asset(

@@ -2,9 +2,9 @@ import '../entities/product_entity.dart';
 import '../repositories/product_repository_interface.dart';
 
 class GetProductsUseCase {
-  final ProductRepositoryInterface repository;
 
   GetProductsUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<ProductEntity>> call({
     int page = 1,
@@ -25,7 +25,7 @@ class GetProductsUseCase {
       throw ArgumentError('Minimum price cannot be greater than maximum price');
     }
 
-    return await repository.getProducts(
+    return repository.getProducts(
       page: page,
       limit: limit,
       categoryId: categoryId,
@@ -38,9 +38,9 @@ class GetProductsUseCase {
 }
 
 class SearchProductsUseCase {
-  final ProductRepositoryInterface repository;
 
   SearchProductsUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<ProductEntity>> call(
     String query, {
@@ -50,7 +50,7 @@ class SearchProductsUseCase {
     if (query.trim().isEmpty) {
       throw ArgumentError('Search query cannot be empty');
     }
-    return await repository.searchProducts(query, page: page, limit: limit);
+    return repository.searchProducts(query, page: page, limit: limit);
   }
 }
 
@@ -67,7 +67,7 @@ class GetProductsByCategory UseCase {
     if (categoryId.trim().isEmpty) {
       throw ArgumentError('Category ID cannot be empty');
     }
-    return await repository.getProductsByCategory(
+    return repository.getProductsByCategory(
       categoryId,
       page: page,
       limit: limit,
@@ -76,55 +76,55 @@ class GetProductsByCategory UseCase {
 }
 
 class GetProductByIdUseCase {
-  final ProductRepositoryInterface repository;
 
   GetProductByIdUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<ProductEntity> call(String productId) async {
     if (productId.trim().isEmpty) {
       throw ArgumentError('Product ID cannot be empty');
     }
-    return await repository.getProductById(productId);
+    return repository.getProductById(productId);
   }
 }
 
 class GetCategoriesUseCase {
-  final ProductRepositoryInterface repository;
 
   GetCategoriesUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<CategoryEntity>> call() async {
-    return await repository.getCategories();
+    return repository.getCategories();
   }
 }
 
 class GetFeaturedProductsUseCase {
-  final ProductRepositoryInterface repository;
 
   GetFeaturedProductsUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<ProductEntity>> call() async {
-    return await repository.getFeaturedProducts();
+    return repository.getFeaturedProducts();
   }
 }
 
 class GetRecommendedProductsUseCase {
-  final ProductRepositoryInterface repository;
 
   GetRecommendedProductsUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<ProductEntity>> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getRecommendedProducts(userId);
+    return repository.getRecommendedProducts(userId);
   }
 }
 
 class AddToCartUseCase {
-  final ProductRepositoryInterface repository;
 
   AddToCartUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<CartItemEntity> call({
     required String userId,
@@ -153,7 +153,7 @@ class AddToCartUseCase {
       throw StateError('Insufficient stock. Available: ${product.stockQuantity}');
     }
 
-    return await repository.addToCart(
+    return repository.addToCart(
       userId: userId,
       productId: productId,
       quantity: quantity,
@@ -162,9 +162,9 @@ class AddToCartUseCase {
 }
 
 class UpdateCartItemUseCase {
-  final ProductRepositoryInterface repository;
 
   UpdateCartItemUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<CartItemEntity> call({
     required String userId,
@@ -187,7 +187,7 @@ class UpdateCartItemUseCase {
       throw StateError('Insufficient stock. Available: ${product.stockQuantity}');
     }
 
-    return await repository.updateCartItem(
+    return repository.updateCartItem(
       userId: userId,
       productId: productId,
       quantity: quantity,
@@ -196,9 +196,9 @@ class UpdateCartItemUseCase {
 }
 
 class RemoveFromCartUseCase {
-  final ProductRepositoryInterface repository;
 
   RemoveFromCartUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<void> call({
     required String userId,
@@ -211,7 +211,7 @@ class RemoveFromCartUseCase {
       throw ArgumentError('Product ID cannot be empty');
     }
 
-    return await repository.removeFromCart(
+    return repository.removeFromCart(
       userId: userId,
       productId: productId,
     );
@@ -219,40 +219,40 @@ class RemoveFromCartUseCase {
 }
 
 class GetCartItemsUseCase {
-  final ProductRepositoryInterface repository;
 
   GetCartItemsUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<List<CartItemEntity>> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getCartItems(userId);
+    return repository.getCartItems(userId);
   }
 }
 
 class ClearCartUseCase {
-  final ProductRepositoryInterface repository;
 
   ClearCartUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<void> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.clearCart(userId);
+    return repository.clearCart(userId);
   }
 }
 
 class GetCartTotalUseCase {
-  final ProductRepositoryInterface repository;
 
   GetCartTotalUseCase(this.repository);
+  final ProductRepositoryInterface repository;
 
   Future<double> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getCartTotal(userId);
+    return repository.getCartTotal(userId);
   }
 }

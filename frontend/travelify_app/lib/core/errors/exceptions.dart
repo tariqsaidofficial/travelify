@@ -1,9 +1,9 @@
 // Base Exception Class
 abstract class AppException implements Exception {
-  final String message;
-  final String? code;
   
   const AppException(this.message, {this.code});
+  final String message;
+  final String? code;
   
   @override
   String toString() => 'AppException: $message';
@@ -51,13 +51,13 @@ class AuthorizationException extends AppException {
 
 // Validation Exception
 class ValidationException extends AppException {
-  final Map<String, List<String>>? fieldErrors;
   
   const ValidationException(
     super.message, {
     super.code,
     this.fieldErrors,
   });
+  final Map<String, List<String>>? fieldErrors;
   
   @override
   String toString() => 'ValidationException: $message';

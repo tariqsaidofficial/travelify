@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/constants/app_strings.dart';
 import 'core/constants/app_themes.dart';
 import 'core/routes/app_router.dart';
-import 'presentation/providers/theme_provider.dart';
 import 'presentation/providers/locale_provider.dart';
+import 'presentation/providers/theme_provider.dart';
 
 class TravelifyApp extends ConsumerWidget {
   const TravelifyApp({super.key});

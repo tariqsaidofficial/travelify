@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class NotFoundScreen extends StatelessWidget {
-  final String? error;
   
   const NotFoundScreen({
     super.key,
     this.error,
   });
+  final String? error;
 
   @override
   Widget build(BuildContext context) {

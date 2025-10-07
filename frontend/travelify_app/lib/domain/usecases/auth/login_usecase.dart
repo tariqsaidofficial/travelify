@@ -4,21 +4,21 @@ import '../../entities/user_entity.dart';
 import '../../repositories/auth_repository.dart';
 
 class LoginUseCase {
-  final AuthRepository repository;
 
   LoginUseCase(this.repository);
+  final AuthRepository repository;
 
   Future<Either<Failure, UserEntity>> call(LoginParams params) async {
-    return await repository.login(params.email, params.password);
+    return repository.login(params.email, params.password);
   }
 }
 
 class LoginParams {
-  final String email;
-  final String password;
 
   LoginParams({
     required this.email,
     required this.password,
   });
+  final String email;
+  final String password;
 }

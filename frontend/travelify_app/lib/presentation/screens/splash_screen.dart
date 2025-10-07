@@ -28,8 +28,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     );
 
     _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
+      begin: 0,
+      end: 1,
     ).animate(CurvedAnimation(
       parent: _animationController,
       curve: Curves.easeIn,
@@ -37,7 +37,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
     _scaleAnimation = Tween<double>(
       begin: 0.5,
-      end: 1.0,
+      end: 1,
     ).animate(CurvedAnimation(
       parent: _animationController,
       curve: Curves.elasticOut,
@@ -46,7 +46,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     _startAnimation();
   }
 
-  void _startAnimation() async {
+  Future<void> _startAnimation() async {
     await _animationController.forward();
     
     // Wait for 1 more second after animation completes
@@ -120,7 +120,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   }
 
   Widget _buildTravelifyLogo() {
-    return Container(
+    return SizedBox(
       width: 150,
       height: 150,
       child: Image.asset(

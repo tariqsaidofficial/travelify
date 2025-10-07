@@ -1,28 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class HotelModel extends Equatable {
-  final String id;
-  final String ownerId;
-  final String name;
-  final String description;
-  final String address;
-  final String city;
-  final String country;
-  final double locationLat;
-  final double locationLng;
-  final double ratingAvg;
-  final int totalReviews;
-  final bool isActive;
-  final String checkInTime;
-  final String checkOutTime;
-  final Map<String, dynamic> amenities;
-  final List<String> images;
-  final Map<String, dynamic> policies;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final List<RoomTypeModel>? roomTypes;
-  final double? minPrice;
-  final double? maxPrice;
 
   const HotelModel({
     required this.id,
@@ -48,18 +26,6 @@ class HotelModel extends Equatable {
     this.minPrice,
     this.maxPrice,
   });
-
-  String get fullAddress => '$address, $city, $country';
-  
-  String get mainImage => images.isNotEmpty ? images.first : '';
-  
-  String get ratingText => ratingAvg.toStringAsFixed(1);
-  
-  bool get hasWifi => amenities['wifi'] == true;
-  bool get hasParking => amenities['parking'] == true;
-  bool get hasPool => amenities['pool'] == true;
-  bool get hasGym => amenities['gym'] == true;
-  bool get hasRestaurant => amenities['restaurant'] == true;
 
   factory HotelModel.fromJson(Map<String, dynamic> json) {
     return HotelModel(
@@ -91,6 +57,40 @@ class HotelModel extends Equatable {
       maxPrice: json['max_price']?.toDouble(),
     );
   }
+  final String id;
+  final String ownerId;
+  final String name;
+  final String description;
+  final String address;
+  final String city;
+  final String country;
+  final double locationLat;
+  final double locationLng;
+  final double ratingAvg;
+  final int totalReviews;
+  final bool isActive;
+  final String checkInTime;
+  final String checkOutTime;
+  final Map<String, dynamic> amenities;
+  final List<String> images;
+  final Map<String, dynamic> policies;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final List<RoomTypeModel>? roomTypes;
+  final double? minPrice;
+  final double? maxPrice;
+
+  String get fullAddress => '$address, $city, $country';
+  
+  String get mainImage => images.isNotEmpty ? images.first : '';
+  
+  String get ratingText => ratingAvg.toStringAsFixed(1);
+  
+  bool get hasWifi => amenities['wifi'] == true;
+  bool get hasParking => amenities['parking'] == true;
+  bool get hasPool => amenities['pool'] == true;
+  bool get hasGym => amenities['gym'] == true;
+  bool get hasRestaurant => amenities['restaurant'] == true;
 
   Map<String, dynamic> toJson() {
     return {
@@ -197,18 +197,6 @@ class HotelModel extends Equatable {
 }
 
 class RoomTypeModel extends Equatable {
-  final String id;
-  final String hotelId;
-  final String name;
-  final String description;
-  final int capacity;
-  final double basePrice;
-  final List<String> images;
-  final Map<String, dynamic> amenities;
-  final bool isAvailable;
-  final int quantity;
-  final DateTime createdAt;
-  final DateTime updatedAt;
 
   const RoomTypeModel({
     required this.id,
@@ -224,10 +212,6 @@ class RoomTypeModel extends Equatable {
     required this.createdAt,
     required this.updatedAt,
   });
-
-  String get mainImage => images.isNotEmpty ? images.first : '';
-  String get priceText => '\$${basePrice.toStringAsFixed(0)}';
-  String get capacityText => '$capacity guest${capacity > 1 ? 's' : ''}';
 
   factory RoomTypeModel.fromJson(Map<String, dynamic> json) {
     return RoomTypeModel(
@@ -245,6 +229,22 @@ class RoomTypeModel extends Equatable {
       updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
     );
   }
+  final String id;
+  final String hotelId;
+  final String name;
+  final String description;
+  final int capacity;
+  final double basePrice;
+  final List<String> images;
+  final Map<String, dynamic> amenities;
+  final bool isAvailable;
+  final int quantity;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  String get mainImage => images.isNotEmpty ? images.first : '';
+  String get priceText => '\$${basePrice.toStringAsFixed(0)}';
+  String get capacityText => '$capacity guest${capacity > 1 ? 's' : ''}';
 
   Map<String, dynamic> toJson() {
     return {

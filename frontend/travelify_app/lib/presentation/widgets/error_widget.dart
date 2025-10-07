@@ -13,15 +13,6 @@ enum ErrorType {
 }
 
 class CustomErrorWidget extends StatelessWidget {
-  final String? message;
-  final ErrorType type;
-  final VoidCallback? onRetry;
-  final VoidCallback? onGoBack;
-  final bool showRetryButton;
-  final bool showBackButton;
-  final IconData? customIcon;
-  final Color? iconColor;
-  final double iconSize;
 
   const CustomErrorWidget({
     super.key,
@@ -35,12 +26,21 @@ class CustomErrorWidget extends StatelessWidget {
     this.iconColor,
     this.iconSize = 64,
   });
+  final String? message;
+  final ErrorType type;
+  final VoidCallback? onRetry;
+  final VoidCallback? onGoBack;
+  final bool showRetryButton;
+  final bool showBackButton;
+  final IconData? customIcon;
+  final Color? iconColor;
+  final double iconSize;
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -190,9 +190,9 @@ class CustomErrorWidget extends StatelessWidget {
       case ErrorType.network:
         return 'Please check your internet connection and try again.';
       case ErrorType.server:
-        return 'We\'re experiencing technical difficulties. Please try again later.';
+        return "We're experiencing technical difficulties. Please try again later.";
       case ErrorType.notFound:
-        return 'The content you\'re looking for could not be found.';
+        return "The content you're looking for could not be found.";
       case ErrorType.authentication:
         return 'Please log in to continue.';
       case ErrorType.validation:
@@ -208,14 +208,14 @@ class CustomErrorWidget extends StatelessWidget {
 
 // Specialized error widgets
 class NetworkErrorWidget extends StatelessWidget {
-  final String? message;
-  final VoidCallback? onRetry;
 
   const NetworkErrorWidget({
     super.key,
     this.message,
     this.onRetry,
   });
+  final String? message;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -223,20 +223,19 @@ class NetworkErrorWidget extends StatelessWidget {
       type: ErrorType.network,
       message: message,
       onRetry: onRetry,
-      showRetryButton: true,
     );
   }
 }
 
 class ServerErrorWidget extends StatelessWidget {
-  final String? message;
-  final VoidCallback? onRetry;
 
   const ServerErrorWidget({
     super.key,
     this.message,
     this.onRetry,
   });
+  final String? message;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -244,20 +243,19 @@ class ServerErrorWidget extends StatelessWidget {
       type: ErrorType.server,
       message: message,
       onRetry: onRetry,
-      showRetryButton: true,
     );
   }
 }
 
 class NotFoundErrorWidget extends StatelessWidget {
-  final String? message;
-  final VoidCallback? onGoBack;
 
   const NotFoundErrorWidget({
     super.key,
     this.message,
     this.onGoBack,
   });
+  final String? message;
+  final VoidCallback? onGoBack;
 
   @override
   Widget build(BuildContext context) {
@@ -272,14 +270,14 @@ class NotFoundErrorWidget extends StatelessWidget {
 }
 
 class AuthenticationErrorWidget extends StatelessWidget {
-  final String? message;
-  final VoidCallback? onLogin;
 
   const AuthenticationErrorWidget({
     super.key,
     this.message,
     this.onLogin,
   });
+  final String? message;
+  final VoidCallback? onLogin;
 
   @override
   Widget build(BuildContext context) {
@@ -287,18 +285,12 @@ class AuthenticationErrorWidget extends StatelessWidget {
       type: ErrorType.authentication,
       message: message,
       onRetry: onLogin,
-      showRetryButton: true,
     );
   }
 }
 
 // Empty state widget
 class EmptyStateWidget extends StatelessWidget {
-  final String title;
-  final String message;
-  final IconData icon;
-  final VoidCallback? onAction;
-  final String? actionText;
 
   const EmptyStateWidget({
     super.key,
@@ -308,12 +300,17 @@ class EmptyStateWidget extends StatelessWidget {
     this.onAction,
     this.actionText,
   });
+  final String title;
+  final String message;
+  final IconData icon;
+  final VoidCallback? onAction;
+  final String? actionText;
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -360,14 +357,14 @@ class EmptyStateWidget extends StatelessWidget {
 
 // Error boundary widget
 class ErrorBoundary extends StatefulWidget {
-  final Widget child;
-  final Widget Function(FlutterErrorDetails)? errorWidgetBuilder;
 
   const ErrorBoundary({
     super.key,
     required this.child,
     this.errorWidgetBuilder,
   });
+  final Widget child;
+  final Widget Function(FlutterErrorDetails)? errorWidgetBuilder;
 
   @override
   State<ErrorBoundary> createState() => _ErrorBoundaryState();
@@ -387,7 +384,6 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
       }
       
       return CustomErrorWidget(
-        type: ErrorType.unknown,
         message: 'A widget error occurred',
         onRetry: () {
           setState(() {
@@ -403,7 +399,6 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
     if (_errorDetails != null) {
       return widget.errorWidgetBuilder?.call(_errorDetails!) ??
           CustomErrorWidget(
-            type: ErrorType.unknown,
             message: 'An error occurred in this widget',
             onRetry: () {
               setState(() {

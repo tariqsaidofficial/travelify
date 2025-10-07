@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 
 class SocialLoginIcons extends StatelessWidget {
-  final VoidCallback? onLinkedInPressed;
-  final VoidCallback? onFacebookPressed;
-  final VoidCallback? onGooglePressed;
 
   const SocialLoginIcons({
     super.key,
@@ -11,6 +8,9 @@ class SocialLoginIcons extends StatelessWidget {
     this.onFacebookPressed,
     this.onGooglePressed,
   });
+  final VoidCallback? onLinkedInPressed;
+  final VoidCallback? onFacebookPressed;
+  final VoidCallback? onGooglePressed;
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +88,7 @@ class SocialLoginIcons extends StatelessWidget {
   }) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+      child: SizedBox(
         width: 48,
         height: 48,
         child: child,

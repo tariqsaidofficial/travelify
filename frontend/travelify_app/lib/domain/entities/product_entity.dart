@@ -1,20 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class ProductEntity extends Equatable {
-  final String id;
-  final String name;
-  final String description;
-  final double price;
-  final String categoryId;
-  final List<String> images;
-  final bool isAvailable;
-  final int stockQuantity;
-  final double rating;
-  final int reviewCount;
-  final Map<String, dynamic>? specifications;
-  final List<String> tags;
-  final DateTime createdAt;
-  final DateTime? updatedAt;
 
   const ProductEntity({
     required this.id,
@@ -32,6 +18,20 @@ class ProductEntity extends Equatable {
     required this.createdAt,
     this.updatedAt,
   });
+  final String id;
+  final String name;
+  final String description;
+  final double price;
+  final String categoryId;
+  final List<String> images;
+  final bool isAvailable;
+  final int stockQuantity;
+  final double rating;
+  final int reviewCount;
+  final Map<String, dynamic>? specifications;
+  final List<String> tags;
+  final DateTime createdAt;
+  final DateTime? updatedAt;
 
   // Computed properties
   String get mainImage => images.isNotEmpty ? images.first : '';
@@ -61,13 +61,6 @@ class ProductEntity extends Equatable {
 }
 
 class CategoryEntity extends Equatable {
-  final String id;
-  final String name;
-  final String description;
-  final String iconUrl;
-  final String? parentId;
-  final bool isActive;
-  final int sortOrder;
 
   const CategoryEntity({
     required this.id,
@@ -78,6 +71,13 @@ class CategoryEntity extends Equatable {
     required this.isActive,
     required this.sortOrder,
   });
+  final String id;
+  final String name;
+  final String description;
+  final String iconUrl;
+  final String? parentId;
+  final bool isActive;
+  final int sortOrder;
 
   bool get isParentCategory => parentId == null;
   bool get isSubCategory => parentId != null;
@@ -95,10 +95,6 @@ class CategoryEntity extends Equatable {
 }
 
 class CartItemEntity extends Equatable {
-  final String productId;
-  final int quantity;
-  final double unitPrice;
-  final DateTime addedAt;
 
   const CartItemEntity({
     required this.productId,
@@ -106,6 +102,10 @@ class CartItemEntity extends Equatable {
     required this.unitPrice,
     required this.addedAt,
   });
+  final String productId;
+  final int quantity;
+  final double unitPrice;
+  final DateTime addedAt;
 
   double get totalPrice => unitPrice * quantity;
 

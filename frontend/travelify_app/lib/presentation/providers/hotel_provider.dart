@@ -15,17 +15,6 @@ final hotelRepositoryProvider = Provider<HotelRepositoryImpl>((ref) {
 
 // Hotel state class
 class HotelState {
-  final List<HotelModel> hotels;
-  final HotelModel? selectedHotel;
-  final List<RoomTypeModel> rooms;
-  final List<HotelModel> favoriteHotels;
-  final List<HotelModel> featuredHotels;
-  final bool isLoading;
-  final bool isLoadingMore;
-  final String? error;
-  final int currentPage;
-  final bool hasMoreData;
-  final Map<String, dynamic>? filters;
 
   const HotelState({
     this.hotels = const [],
@@ -40,6 +29,17 @@ class HotelState {
     this.hasMoreData = true,
     this.filters,
   });
+  final List<HotelModel> hotels;
+  final HotelModel? selectedHotel;
+  final List<RoomTypeModel> rooms;
+  final List<HotelModel> favoriteHotels;
+  final List<HotelModel> featuredHotels;
+  final bool isLoading;
+  final bool isLoadingMore;
+  final String? error;
+  final int currentPage;
+  final bool hasMoreData;
+  final Map<String, dynamic>? filters;
 
   HotelState copyWith({
     List<HotelModel>? hotels,
@@ -72,11 +72,11 @@ class HotelState {
 
 // Hotel notifier
 class HotelNotifier extends StateNotifier<HotelState> {
-  final HotelRepositoryImpl _hotelRepository;
 
   HotelNotifier(this._hotelRepository) : super(const HotelState()) {
     loadFeaturedHotels();
   }
+  final HotelRepositoryImpl _hotelRepository;
 
   // Load hotels with pagination
   Future<void> loadHotels({
@@ -92,14 +92,13 @@ class HotelNotifier extends StateNotifier<HotelState> {
     if (refresh) {
       state = state.copyWith(
         isLoading: true,
-        error: null,
         currentPage: 1,
         hasMoreData: true,
       );
     } else if (state.isLoadingMore || !state.hasMoreData) {
       return;
     } else {
-      state = state.copyWith(isLoadingMore: true, error: null);
+      state = state.copyWith(isLoadingMore: true);
     }
 
     final filters = <String, dynamic>{
@@ -140,7 +139,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
           hotels: hotels,
           isLoading: false,
           isLoadingMore: false,
-          error: null,
           currentPage: refresh ? 2 : state.currentPage + 1,
           hasMoreData: newHotels.length >= 20,
           filters: filters,
@@ -168,7 +166,7 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
   // Load hotel by ID
   Future<void> loadHotelById(String hotelId) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     final result = await _hotelRepository.getHotelById(hotelId);
 
@@ -183,7 +181,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
         state = state.copyWith(
           selectedHotel: hotel as HotelModel,
           isLoading: false,
-          error: null,
         );
       },
     );
@@ -191,7 +188,7 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
   // Load hotel rooms
   Future<void> loadHotelRooms(String hotelId) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     final result = await _hotelRepository.getHotelRooms(hotelId);
 
@@ -206,7 +203,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
         state = state.copyWith(
           rooms: rooms.cast<RoomTypeModel>(),
           isLoading: false,
-          error: null,
         );
       },
     );
@@ -220,7 +216,7 @@ class HotelNotifier extends StateNotifier<HotelState> {
     DateTime? checkOut,
     int? guests,
   }) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     final result = await _hotelRepository.searchHotels(
       query: query,
@@ -241,7 +237,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
         state = state.copyWith(
           hotels: hotels.cast<HotelModel>(),
           isLoading: false,
-          error: null,
           currentPage: 1,
           hasMoreData: false, // Search results don't support pagination
         );
@@ -270,7 +265,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
         state = state.copyWith(
           hotels: updatedHotels,
-          error: null,
         );
         
         // Reload favorites
@@ -297,7 +291,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
         state = state.copyWith(
           favoriteHotels: updatedFavorites,
-          error: null,
         );
         return true;
       },
@@ -315,7 +308,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
       (favorites) {
         state = state.copyWith(
           favoriteHotels: favorites.cast<HotelModel>(),
-          error: null,
         );
       },
     );
@@ -339,7 +331,7 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
   // Load nearby hotels
   Future<void> loadNearbyHotels(double lat, double lng) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     final result = await _hotelRepository.getNearbyHotels(lat, lng);
 
@@ -354,7 +346,6 @@ class HotelNotifier extends StateNotifier<HotelState> {
         state = state.copyWith(
           hotels: hotels.cast<HotelModel>(),
           isLoading: false,
-          error: null,
         );
       },
     );
@@ -362,12 +353,12 @@ class HotelNotifier extends StateNotifier<HotelState> {
 
   // Clear error
   void clearError() {
-    state = state.copyWith(error: null);
+    state = state.copyWith();
   }
 
   // Clear selected hotel
   void clearSelectedHotel() {
-    state = state.copyWith(selectedHotel: null);
+    state = state.copyWith();
   }
 
   // Reset state

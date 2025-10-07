@@ -4,12 +4,12 @@ import '../../data/services/storage_service.dart';
 
 // Locale notifier
 class LocaleNotifier extends StateNotifier<Locale> {
-  final StorageService _storageService;
-  static const String _localeKey = 'app_locale';
 
   LocaleNotifier(this._storageService) : super(const Locale('en', 'US')) {
     _loadLocale();
   }
+  final StorageService _storageService;
+  static const String _localeKey = 'app_locale';
 
   Future<void> _loadLocale() async {
     try {

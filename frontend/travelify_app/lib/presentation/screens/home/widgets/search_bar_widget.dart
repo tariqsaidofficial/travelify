@@ -2,11 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class SearchBarWidget extends StatelessWidget {
-  final String? hint;
-  final VoidCallback? onTap;
-  final bool enabled;
-  final Widget? leadingIcon;
-  final Widget? trailingIcon;
 
   const SearchBarWidget({
     super.key,
@@ -16,6 +11,11 @@ class SearchBarWidget extends StatelessWidget {
     this.leadingIcon,
     this.trailingIcon,
   });
+  final String? hint;
+  final VoidCallback? onTap;
+  final bool enabled;
+  final Widget? leadingIcon;
+  final Widget? trailingIcon;
 
   @override
   Widget build(BuildContext context) {

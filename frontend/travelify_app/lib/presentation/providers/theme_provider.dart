@@ -4,12 +4,12 @@ import '../../data/services/storage_service.dart';
 
 // Theme mode notifier
 class ThemeModeNotifier extends StateNotifier<ThemeMode> {
-  final StorageService _storageService;
-  static const String _themeModeKey = 'theme_mode';
 
   ThemeModeNotifier(this._storageService) : super(ThemeMode.system) {
     _loadThemeMode();
   }
+  final StorageService _storageService;
+  static const String _themeModeKey = 'theme_mode';
 
   Future<void> _loadThemeMode() async {
     try {

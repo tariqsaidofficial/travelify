@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
 
 class MobileOptimizedButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final bool isPrimary;
-  final IconData? icon;
 
   const MobileOptimizedButton({
     super.key,
@@ -15,11 +10,16 @@ class MobileOptimizedButton extends StatelessWidget {
     this.isPrimary = true,
     this.icon,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final bool isPrimary;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     // Following mobile design guidelines for tap targets
-    const double minTapTarget = 48.0; // 12mm minimum
+    const double minTapTarget = 48; // 12mm minimum
     
     if (isPrimary) {
       return SizedBox(
@@ -98,11 +98,6 @@ class MobileOptimizedButton extends StatelessWidget {
 }
 
 class MobileSocialButton extends StatelessWidget {
-  final IconData icon;
-  final Color backgroundColor;
-  final Color iconColor;
-  final VoidCallback? onPressed;
-  final String tooltip;
 
   const MobileSocialButton({
     super.key,
@@ -112,11 +107,16 @@ class MobileSocialButton extends StatelessWidget {
     this.onPressed,
     required this.tooltip,
   });
+  final IconData icon;
+  final Color backgroundColor;
+  final Color iconColor;
+  final VoidCallback? onPressed;
+  final String tooltip;
 
   @override
   Widget build(BuildContext context) {
     // Following mobile design guidelines for tap targets
-    const double minTapTarget = 48.0; // 12mm minimum
+    const double minTapTarget = 48; // 12mm minimum
     
     return Tooltip(
       message: tooltip,

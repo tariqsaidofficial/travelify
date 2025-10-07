@@ -6,13 +6,13 @@ import '../constants/api_endpoints.dart';
 import '../errors/exceptions.dart';
 
 class ApiClient {
-  static ApiClient? _instance;
-  late Dio _dio;
   
   ApiClient._internal() {
     _dio = Dio();
     _setupInterceptors();
   }
+  static ApiClient? _instance;
+  late Dio _dio;
   
   static ApiClient get instance {
     _instance ??= ApiClient._internal();
@@ -75,11 +75,6 @@ class ApiClient {
       PrettyDioLogger(
         requestHeader: true,
         requestBody: true,
-        responseBody: true,
-        responseHeader: false,
-        error: true,
-        compact: true,
-        maxWidth: 90,
       ),
     );
   }

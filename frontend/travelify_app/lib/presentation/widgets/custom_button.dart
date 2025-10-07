@@ -5,20 +5,6 @@ enum ButtonType { primary, secondary, outlined, text }
 enum ButtonSize { small, medium, large }
 
 class CustomButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final ButtonType type;
-  final ButtonSize size;
-  final IconData? icon;
-  final Color? backgroundColor;
-  final Color? textColor;
-  final Color? borderColor;
-  final double? width;
-  final double? height;
-  final EdgeInsetsGeometry? padding;
-  final BorderRadius? borderRadius;
-  final bool enabled;
 
   const CustomButton({
     super.key,
@@ -37,6 +23,20 @@ class CustomButton extends StatelessWidget {
     this.borderRadius,
     this.enabled = true,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final ButtonType type;
+  final ButtonSize size;
+  final IconData? icon;
+  final Color? backgroundColor;
+  final Color? textColor;
+  final Color? borderColor;
+  final double? width;
+  final double? height;
+  final EdgeInsetsGeometry? padding;
+  final BorderRadius? borderRadius;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -232,12 +232,6 @@ class CustomButton extends StatelessWidget {
 
 // Specialized button widgets
 class PrimaryButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final IconData? icon;
-  final ButtonSize size;
-  final double? width;
 
   const PrimaryButton({
     super.key,
@@ -248,6 +242,12 @@ class PrimaryButton extends StatelessWidget {
     this.size = ButtonSize.medium,
     this.width,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+  final ButtonSize size;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -255,7 +255,6 @@ class PrimaryButton extends StatelessWidget {
       text: text,
       onPressed: onPressed,
       isLoading: isLoading,
-      type: ButtonType.primary,
       size: size,
       icon: icon,
       width: width,
@@ -264,12 +263,6 @@ class PrimaryButton extends StatelessWidget {
 }
 
 class SecondaryButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final IconData? icon;
-  final ButtonSize size;
-  final double? width;
 
   const SecondaryButton({
     super.key,
@@ -280,6 +273,12 @@ class SecondaryButton extends StatelessWidget {
     this.size = ButtonSize.medium,
     this.width,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+  final ButtonSize size;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -296,12 +295,6 @@ class SecondaryButton extends StatelessWidget {
 }
 
 class OutlinedCustomButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final IconData? icon;
-  final ButtonSize size;
-  final double? width;
 
   const OutlinedCustomButton({
     super.key,
@@ -312,6 +305,12 @@ class OutlinedCustomButton extends StatelessWidget {
     this.size = ButtonSize.medium,
     this.width,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+  final ButtonSize size;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
@@ -328,12 +327,6 @@ class OutlinedCustomButton extends StatelessWidget {
 }
 
 class TextCustomButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final IconData? icon;
-  final ButtonSize size;
-  final double? width;
 
   const TextCustomButton({
     super.key,
@@ -344,6 +337,12 @@ class TextCustomButton extends StatelessWidget {
     this.size = ButtonSize.medium,
     this.width,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final IconData? icon;
+  final ButtonSize size;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

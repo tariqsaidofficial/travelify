@@ -4,11 +4,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../data/models/hotel_model.dart';
 
 class HotelCard extends StatelessWidget {
-  final HotelModel hotel;
-  final VoidCallback? onTap;
-  final VoidCallback? onFavorite;
-  final bool isFavorite;
-  final bool showFavoriteButton;
 
   const HotelCard({
     super.key,
@@ -18,6 +13,11 @@ class HotelCard extends StatelessWidget {
     this.isFavorite = false,
     this.showFavoriteButton = true,
   });
+  final HotelModel hotel;
+  final VoidCallback? onTap;
+  final VoidCallback? onFavorite;
+  final bool isFavorite;
+  final bool showFavoriteButton;
 
   @override
   Widget build(BuildContext context) {

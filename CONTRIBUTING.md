@@ -2,6 +2,26 @@
 
 شكراً لاهتمامك بالمساهمة في مشروع Travelify! هذه الوثيقة توضح كيفية المساهمة في المشروع.
 
+## المطورون والمساهمون
+
+### الفريق الأساسي
+
+- **Alaa Sharbuka** ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue)  
+  📧 asharboky@gmail.com
+
+- **Rezaqi Adib** ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue)  
+  📧 rezakiadib@gmail.com  
+  🔗 [GitHub](https://github.com/rezaqi) | [LinkedIn](https://www.linkedin.com/in/rezeqi)
+
+- **Gaith Khreiwesh** ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue)  
+  📧 khez90918@gmail.com
+
+- **Hasan Abu Wessam**  
+  📧 hsanmstf1984@gmail.com
+
+- **Tariq Said** ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue)  
+  📧 tariq.yousef@outlook.com
+
 ## المبادئ التوجيهية
 
 ### 1. الإبلاغ عن الأخطاء

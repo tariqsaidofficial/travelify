@@ -3,35 +3,6 @@ import 'package:flutter/services.dart';
 import '../../core/constants/app_colors.dart';
 
 class CustomTextField extends StatefulWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hint;
-  final String? helperText;
-  final String? errorText;
-  final IconData? prefixIcon;
-  final Widget? suffixIcon;
-  final bool obscureText;
-  final TextInputType keyboardType;
-  final TextInputAction textInputAction;
-  final int? maxLines;
-  final int? minLines;
-  final int? maxLength;
-  final bool enabled;
-  final bool readOnly;
-  final bool autofocus;
-  final String? Function(String?)? validator;
-  final void Function(String)? onChanged;
-  final void Function()? onTap;
-  final void Function(String)? onSubmitted;
-  final FocusNode? focusNode;
-  final List<TextInputFormatter>? inputFormatters;
-  final TextCapitalization textCapitalization;
-  final EdgeInsetsGeometry? contentPadding;
-  final Color? fillColor;
-  final Color? borderColor;
-  final Color? focusedBorderColor;
-  final double borderRadius;
-  final bool filled;
 
   const CustomTextField({
     super.key,
@@ -65,6 +36,35 @@ class CustomTextField extends StatefulWidget {
     this.borderRadius = 8.0,
     this.filled = true,
   });
+  final TextEditingController? controller;
+  final String? label;
+  final String? hint;
+  final String? helperText;
+  final String? errorText;
+  final IconData? prefixIcon;
+  final Widget? suffixIcon;
+  final bool obscureText;
+  final TextInputType keyboardType;
+  final TextInputAction textInputAction;
+  final int? maxLines;
+  final int? minLines;
+  final int? maxLength;
+  final bool enabled;
+  final bool readOnly;
+  final bool autofocus;
+  final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
+  final void Function()? onTap;
+  final void Function(String)? onSubmitted;
+  final FocusNode? focusNode;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextCapitalization textCapitalization;
+  final EdgeInsetsGeometry? contentPadding;
+  final Color? fillColor;
+  final Color? borderColor;
+  final Color? focusedBorderColor;
+  final double borderRadius;
+  final bool filled;
 
   @override
   State<CustomTextField> createState() => _CustomTextFieldState();
@@ -228,12 +228,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
 // Specialized text field widgets
 class EmailTextField extends StatelessWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hint;
-  final bool enabled;
-  final String? Function(String?)? validator;
-  final void Function(String)? onChanged;
 
   const EmailTextField({
     super.key,
@@ -244,6 +238,12 @@ class EmailTextField extends StatelessWidget {
     this.validator,
     this.onChanged,
   });
+  final TextEditingController? controller;
+  final String? label;
+  final String? hint;
+  final bool enabled;
+  final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -252,24 +252,15 @@ class EmailTextField extends StatelessWidget {
       label: label ?? 'Email',
       hint: hint ?? 'Enter your email address',
       keyboardType: TextInputType.emailAddress,
-      textInputAction: TextInputAction.next,
       prefixIcon: Icons.email_outlined,
       enabled: enabled,
       validator: validator,
       onChanged: onChanged,
-      textCapitalization: TextCapitalization.none,
     );
   }
 }
 
 class PasswordTextField extends StatefulWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hint;
-  final bool enabled;
-  final String? Function(String?)? validator;
-  final void Function(String)? onChanged;
-  final void Function(String)? onSubmitted;
 
   const PasswordTextField({
     super.key,
@@ -281,6 +272,13 @@ class PasswordTextField extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
   });
+  final TextEditingController? controller;
+  final String? label;
+  final String? hint;
+  final bool enabled;
+  final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
+  final void Function(String)? onSubmitted;
 
   @override
   State<PasswordTextField> createState() => _PasswordTextFieldState();
@@ -318,12 +316,6 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
 }
 
 class PhoneTextField extends StatelessWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hint;
-  final bool enabled;
-  final String? Function(String?)? validator;
-  final void Function(String)? onChanged;
 
   const PhoneTextField({
     super.key,
@@ -334,6 +326,12 @@ class PhoneTextField extends StatelessWidget {
     this.validator,
     this.onChanged,
   });
+  final TextEditingController? controller;
+  final String? label;
+  final String? hint;
+  final bool enabled;
+  final String? Function(String?)? validator;
+  final void Function(String)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -342,7 +340,6 @@ class PhoneTextField extends StatelessWidget {
       label: label ?? 'Phone Number',
       hint: hint ?? 'Enter your phone number',
       keyboardType: TextInputType.phone,
-      textInputAction: TextInputAction.next,
       prefixIcon: Icons.phone_outlined,
       enabled: enabled,
       validator: validator,
@@ -356,12 +353,6 @@ class PhoneTextField extends StatelessWidget {
 }
 
 class SearchTextField extends StatelessWidget {
-  final TextEditingController? controller;
-  final String? hint;
-  final bool enabled;
-  final void Function(String)? onChanged;
-  final void Function(String)? onSubmitted;
-  final VoidCallback? onClear;
 
   const SearchTextField({
     super.key,
@@ -372,13 +363,18 @@ class SearchTextField extends StatelessWidget {
     this.onSubmitted,
     this.onClear,
   });
+  final TextEditingController? controller;
+  final String? hint;
+  final bool enabled;
+  final void Function(String)? onChanged;
+  final void Function(String)? onSubmitted;
+  final VoidCallback? onClear;
 
   @override
   Widget build(BuildContext context) {
     return CustomTextField(
       controller: controller,
       hint: hint ?? 'Search...',
-      keyboardType: TextInputType.text,
       textInputAction: TextInputAction.search,
       prefixIcon: Icons.search,
       suffixIcon: controller?.text.isNotEmpty == true

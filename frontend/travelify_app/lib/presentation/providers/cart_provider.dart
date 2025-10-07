@@ -4,15 +4,15 @@ import '../../data/models/product_model.dart';
 
 // Cart item class
 class CartItem {
-  final ProductModel product;
-  final int quantity;
-  final DateTime addedAt;
 
   const CartItem({
     required this.product,
     required this.quantity,
     required this.addedAt,
   });
+  final ProductModel product;
+  final int quantity;
+  final DateTime addedAt;
 
   CartItem copyWith({
     ProductModel? product,
@@ -31,11 +31,6 @@ class CartItem {
 
 // Cart state class
 class CartState {
-  final List<CartItem> items;
-  final bool isLoading;
-  final String? error;
-  final String? promoCode;
-  final double promoDiscount;
 
   const CartState({
     this.items = const [],
@@ -44,6 +39,11 @@ class CartState {
     this.promoCode,
     this.promoDiscount = 0.0,
   });
+  final List<CartItem> items;
+  final bool isLoading;
+  final String? error;
+  final String? promoCode;
+  final double promoDiscount;
 
   CartState copyWith({
     List<CartItem>? items,
@@ -64,7 +64,7 @@ class CartState {
   // Computed properties
   int get totalItems => items.fold(0, (sum, item) => sum + item.quantity);
   
-  double get subtotal => items.fold(0.0, (sum, item) => sum + item.totalPrice);
+  double get subtotal => items.fold(0, (sum, item) => sum + item.totalPrice);
   
   double get discount => subtotal * (promoDiscount / 100);
   
@@ -169,7 +169,6 @@ class CartNotifier extends StateNotifier<CartState> {
 
     state = state.copyWith(
       items: updatedItems,
-      error: null,
     );
 
     _saveCartToStorage();
@@ -183,7 +182,6 @@ class CartNotifier extends StateNotifier<CartState> {
 
     state = state.copyWith(
       items: updatedItems,
-      error: null,
     );
 
     _saveCartToStorage();
@@ -217,7 +215,6 @@ class CartNotifier extends StateNotifier<CartState> {
 
     state = state.copyWith(
       items: updatedItems,
-      error: null,
     );
 
     _saveCartToStorage();
@@ -289,9 +286,7 @@ class CartNotifier extends StateNotifier<CartState> {
   void clearCart() {
     state = state.copyWith(
       items: [],
-      promoCode: null,
-      promoDiscount: 0.0,
-      error: null,
+      promoDiscount: 0,
     );
 
     _saveCartToStorage();
@@ -299,7 +294,7 @@ class CartNotifier extends StateNotifier<CartState> {
 
   // Apply promo code
   Future<bool> applyPromoCode(String code) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call to validate promo code
@@ -320,7 +315,6 @@ class CartNotifier extends StateNotifier<CartState> {
           promoCode: code.toUpperCase(),
           promoDiscount: discount,
           isLoading: false,
-          error: null,
         );
         return true;
       } else {
@@ -342,9 +336,7 @@ class CartNotifier extends StateNotifier<CartState> {
   // Remove promo code
   void removePromoCode() {
     state = state.copyWith(
-      promoCode: null,
-      promoDiscount: 0.0,
-      error: null,
+      promoDiscount: 0,
     );
   }
 
@@ -355,7 +347,7 @@ class CartNotifier extends StateNotifier<CartState> {
       return false;
     }
 
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call to create order
@@ -377,10 +369,8 @@ class CartNotifier extends StateNotifier<CartState> {
       // Clear cart after successful order
       state = state.copyWith(
         items: [],
-        promoCode: null,
-        promoDiscount: 0.0,
+        promoDiscount: 0,
         isLoading: false,
-        error: null,
       );
 
       _saveCartToStorage();
@@ -396,7 +386,7 @@ class CartNotifier extends StateNotifier<CartState> {
 
   // Clear error
   void clearError() {
-    state = state.copyWith(error: null);
+    state = state.copyWith();
   }
 
   // Check if cart has digital products only

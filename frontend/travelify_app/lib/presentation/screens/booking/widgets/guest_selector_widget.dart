@@ -2,14 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class GuestSelectorWidget extends StatelessWidget {
-  final int adults;
-  final int children;
-  final int rooms;
-  final Function(int) onAdultsChanged;
-  final Function(int) onChildrenChanged;
-  final Function(int) onRoomsChanged;
-  final int maxGuests;
-  final int maxRooms;
 
   const GuestSelectorWidget({
     super.key,
@@ -22,6 +14,14 @@ class GuestSelectorWidget extends StatelessWidget {
     this.maxGuests = 10,
     this.maxRooms = 5,
   });
+  final int adults;
+  final int children;
+  final int rooms;
+  final Function(int) onAdultsChanged;
+  final Function(int) onChildrenChanged;
+  final Function(int) onRoomsChanged;
+  final int maxGuests;
+  final int maxRooms;
 
   @override
   Widget build(BuildContext context) {
@@ -97,7 +97,7 @@ class GuestSelectorWidget extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
+              const Icon(
                 Icons.people,
                 size: 16,
                 color: AppColors.primary,

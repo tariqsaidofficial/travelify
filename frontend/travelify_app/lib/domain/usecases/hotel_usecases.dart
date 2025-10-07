@@ -2,9 +2,9 @@ import '../entities/hotel_entity.dart';
 import '../repositories/hotel_repository_interface.dart';
 
 class GetHotelsUseCase {
-  final HotelRepositoryInterface repository;
 
   GetHotelsUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<HotelEntity>> call({
     int page = 1,
@@ -17,7 +17,7 @@ class GetHotelsUseCase {
     double? maxPrice,
     List<String>? amenities,
   }) async {
-    return await repository.getHotels(
+    return repository.getHotels(
       page: page,
       limit: limit,
       location: location,
@@ -32,9 +32,9 @@ class GetHotelsUseCase {
 }
 
 class SearchHotelsUseCase {
-  final HotelRepositoryInterface repository;
 
   SearchHotelsUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<HotelEntity>> call(
     String query, {
@@ -44,37 +44,37 @@ class SearchHotelsUseCase {
     if (query.trim().isEmpty) {
       throw ArgumentError('Search query cannot be empty');
     }
-    return await repository.searchHotels(query, page: page, limit: limit);
+    return repository.searchHotels(query, page: page, limit: limit);
   }
 }
 
 class GetHotelByIdUseCase {
-  final HotelRepositoryInterface repository;
 
   GetHotelByIdUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<HotelEntity> call(String hotelId) async {
     if (hotelId.trim().isEmpty) {
       throw ArgumentError('Hotel ID cannot be empty');
     }
-    return await repository.getHotelById(hotelId);
+    return repository.getHotelById(hotelId);
   }
 }
 
 class GetFeaturedHotelsUseCase {
-  final HotelRepositoryInterface repository;
 
   GetFeaturedHotelsUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<HotelEntity>> call() async {
-    return await repository.getFeaturedHotels();
+    return repository.getFeaturedHotels();
   }
 }
 
 class GetNearbyHotelsUseCase {
-  final HotelRepositoryInterface repository;
 
   GetNearbyHotelsUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<HotelEntity>> call(
     double latitude,
@@ -91,7 +91,7 @@ class GetNearbyHotelsUseCase {
       throw ArgumentError('Radius must be positive');
     }
 
-    return await repository.getNearbyHotels(
+    return repository.getNearbyHotels(
       latitude,
       longitude,
       radius: radius,
@@ -100,22 +100,22 @@ class GetNearbyHotelsUseCase {
 }
 
 class GetHotelRoomTypesUseCase {
-  final HotelRepositoryInterface repository;
 
   GetHotelRoomTypesUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<RoomTypeEntity>> call(String hotelId) async {
     if (hotelId.trim().isEmpty) {
       throw ArgumentError('Hotel ID cannot be empty');
     }
-    return await repository.getHotelRoomTypes(hotelId);
+    return repository.getHotelRoomTypes(hotelId);
   }
 }
 
 class CheckRoomAvailabilityUseCase {
-  final HotelRepositoryInterface repository;
 
   CheckRoomAvailabilityUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<bool> call(
     String roomTypeId,
@@ -133,7 +133,7 @@ class CheckRoomAvailabilityUseCase {
       throw ArgumentError('Number of rooms must be positive');
     }
 
-    return await repository.checkRoomAvailability(
+    return repository.checkRoomAvailability(
       roomTypeId,
       checkIn,
       checkOut,
@@ -143,9 +143,9 @@ class CheckRoomAvailabilityUseCase {
 }
 
 class GetHotelReviewsUseCase {
-  final HotelRepositoryInterface repository;
 
   GetHotelReviewsUseCase(this.repository);
+  final HotelRepositoryInterface repository;
 
   Future<List<ReviewEntity>> call(
     String hotelId, {
@@ -155,7 +155,7 @@ class GetHotelReviewsUseCase {
     if (hotelId.trim().isEmpty) {
       throw ArgumentError('Hotel ID cannot be empty');
     }
-    return await repository.getHotelReviews(
+    return repository.getHotelReviews(
       hotelId,
       page: page,
       limit: limit,

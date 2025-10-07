@@ -14,9 +14,9 @@ abstract class ProductRepository {
 }
 
 class ProductRepositoryImpl implements ProductRepository {
-  final ApiService _apiService;
 
   ProductRepositoryImpl(this._apiService);
+  final ApiService _apiService;
 
   @override
   Future<List<ProductModel>> getProducts({int page = 1, int limit = 20}) async {
@@ -85,7 +85,7 @@ class ProductRepositoryImpl implements ProductRepository {
     try {
       final response = await _apiService.get('/products/categories/');
       final List<dynamic> categoriesJson = response.data['results'];
-      return categoriesJson.map((json) => CategoryModel.fromJson(json)).toList();
+      return categoriesJson.map(CategoryModel.fromJson).toList();
     } catch (e) {
       throw ServerException('Failed to fetch categories: ${e.toString()}');
     }

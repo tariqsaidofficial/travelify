@@ -19,7 +19,7 @@ class Helpers {
   // Generate UUID-like string
   static String generateUuid() {
     final random = Random();
-    final hex = '0123456789abcdef';
+    const hex = '0123456789abcdef';
     
     String generateSegment(int length) {
       return String.fromCharCodes(
@@ -149,7 +149,7 @@ class Helpers {
   
   // Launch phone call
   static Future<bool> launchPhoneCall(String phoneNumber) async {
-    return await launchURL('tel:$phoneNumber');
+    return launchURL('tel:$phoneNumber');
   }
   
   // Launch email
@@ -161,7 +161,7 @@ class Helpers {
       if (subject != null && body != null) url += '&';
       if (body != null) url += 'body=${Uri.encodeComponent(body)}';
     }
-    return await launchURL(url);
+    return launchURL(url);
   }
   
   // Launch SMS
@@ -170,7 +170,7 @@ class Helpers {
     if (message != null) {
       url += '?body=${Uri.encodeComponent(message)}';
     }
-    return await launchURL(url);
+    return launchURL(url);
   }
   
   // Copy to clipboard
@@ -364,6 +364,6 @@ class Helpers {
     final int g = (hash & 0x00FF00) >> 8;
     final int b = hash & 0x0000FF;
     
-    return Color.fromRGBO(r, g, b, 1.0);
+    return Color.fromRGBO(r, g, b, 1);
   }
 }

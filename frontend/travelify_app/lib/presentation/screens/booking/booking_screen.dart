@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class BookingScreen extends ConsumerWidget {
-  final String hotelId;
   
   const BookingScreen({
     super.key,
     required this.hotelId,
   });
+  final String hotelId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -23,12 +23,12 @@ class BookingScreen extends ConsumerWidget {
 }
 
 class BookingDetailScreen extends ConsumerWidget {
-  final String bookingId;
   
   const BookingDetailScreen({
     super.key,
     required this.bookingId,
   });
+  final String bookingId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

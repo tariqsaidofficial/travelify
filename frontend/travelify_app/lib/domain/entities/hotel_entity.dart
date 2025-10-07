@@ -1,28 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class HotelEntity extends Equatable {
-  final String id;
-  final String ownerId;
-  final String name;
-  final String description;
-  final String address;
-  final String city;
-  final String country;
-  final double locationLat;
-  final double locationLng;
-  final double ratingAvg;
-  final int totalReviews;
-  final bool isActive;
-  final String checkInTime;
-  final String checkOutTime;
-  final Map<String, dynamic> amenities;
-  final List<String> images;
-  final Map<String, dynamic> policies;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final List<RoomTypeEntity>? roomTypes;
-  final double? minPrice;
-  final double? maxPrice;
 
   const HotelEntity({
     required this.id,
@@ -48,6 +26,28 @@ class HotelEntity extends Equatable {
     this.minPrice,
     this.maxPrice,
   });
+  final String id;
+  final String ownerId;
+  final String name;
+  final String description;
+  final String address;
+  final String city;
+  final String country;
+  final double locationLat;
+  final double locationLng;
+  final double ratingAvg;
+  final int totalReviews;
+  final bool isActive;
+  final String checkInTime;
+  final String checkOutTime;
+  final Map<String, dynamic> amenities;
+  final List<String> images;
+  final Map<String, dynamic> policies;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final List<RoomTypeEntity>? roomTypes;
+  final double? minPrice;
+  final double? maxPrice;
 
   String get fullAddress => '$address, $city, $country';
   String get mainImage => images.isNotEmpty ? images.first : '';
@@ -87,18 +87,6 @@ class HotelEntity extends Equatable {
 }
 
 class RoomTypeEntity extends Equatable {
-  final String id;
-  final String hotelId;
-  final String name;
-  final String description;
-  final int capacity;
-  final double basePrice;
-  final List<String> images;
-  final Map<String, dynamic> amenities;
-  final bool isAvailable;
-  final int quantity;
-  final DateTime createdAt;
-  final DateTime updatedAt;
 
   const RoomTypeEntity({
     required this.id,
@@ -114,6 +102,18 @@ class RoomTypeEntity extends Equatable {
     required this.createdAt,
     required this.updatedAt,
   });
+  final String id;
+  final String hotelId;
+  final String name;
+  final String description;
+  final int capacity;
+  final double basePrice;
+  final List<String> images;
+  final Map<String, dynamic> amenities;
+  final bool isAvailable;
+  final int quantity;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   String get mainImage => images.isNotEmpty ? images.first : '';
   String get priceText => '\$${basePrice.toStringAsFixed(0)}';

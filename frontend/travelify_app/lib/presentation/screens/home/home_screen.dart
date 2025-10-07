@@ -253,9 +253,9 @@ class HomeScreen extends ConsumerWidget {
                   children: [
                     Container(
                       height: 120,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         color: AppColors.greyLight,
-                        borderRadius: const BorderRadius.vertical(
+                        borderRadius: BorderRadius.vertical(
                           top: Radius.circular(12),
                         ),
                       ),
@@ -371,7 +371,7 @@ class HomeScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.download,
                       size: 32,
                       color: AppColors.secondary,
@@ -452,7 +452,6 @@ class HomeScreen extends ConsumerWidget {
   Widget _buildBottomNavigationBar(BuildContext context) {
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
-      currentIndex: 0,
       items: const [
         BottomNavigationBarItem(
           icon: Icon(Icons.home),

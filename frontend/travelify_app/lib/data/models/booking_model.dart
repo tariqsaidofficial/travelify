@@ -3,25 +3,6 @@ import 'hotel_model.dart';
 import 'user_model.dart';
 
 class BookingModel extends Equatable {
-  final String id;
-  final String userId;
-  final String hotelId;
-  final String roomTypeId;
-  final String bookingNumber;
-  final DateTime checkInDate;
-  final DateTime checkOutDate;
-  final int numGuests;
-  final int numRooms;
-  final double totalAmount;
-  final double commissionAmount;
-  final BookingStatus status;
-  final PaymentStatus paymentStatus;
-  final String? specialRequests;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final HotelModel? hotel;
-  final RoomTypeModel? roomType;
-  final UserModel? user;
 
   const BookingModel({
     required this.id,
@@ -44,6 +25,49 @@ class BookingModel extends Equatable {
     this.roomType,
     this.user,
   });
+
+  factory BookingModel.fromJson(Map<String, dynamic> json) {
+    return BookingModel(
+      id: json['booking_id'] ?? json['id'] ?? '',
+      userId: json['user_id'] ?? '',
+      hotelId: json['hotel_id'] ?? '',
+      roomTypeId: json['room_type_id'] ?? '',
+      bookingNumber: json['booking_number'] ?? '',
+      checkInDate: DateTime.parse(json['check_in_date']),
+      checkOutDate: DateTime.parse(json['check_out_date']),
+      numGuests: json['num_guests'] ?? 1,
+      numRooms: json['num_rooms'] ?? 1,
+      totalAmount: (json['total_amount'] ?? 0.0).toDouble(),
+      commissionAmount: (json['commission_amount'] ?? 0.0).toDouble(),
+      status: BookingStatus.fromString(json['status'] ?? 'PENDING'),
+      paymentStatus: PaymentStatus.fromString(json['payment_status'] ?? 'PENDING'),
+      specialRequests: json['special_requests'],
+      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
+      hotel: json['hotel'] != null ? HotelModel.fromJson(json['hotel']) : null,
+      roomType: json['room_type'] != null ? RoomTypeModel.fromJson(json['room_type']) : null,
+      user: json['user'] != null ? UserModel.fromJson(json['user']) : null,
+    );
+  }
+  final String id;
+  final String userId;
+  final String hotelId;
+  final String roomTypeId;
+  final String bookingNumber;
+  final DateTime checkInDate;
+  final DateTime checkOutDate;
+  final int numGuests;
+  final int numRooms;
+  final double totalAmount;
+  final double commissionAmount;
+  final BookingStatus status;
+  final PaymentStatus paymentStatus;
+  final String? specialRequests;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final HotelModel? hotel;
+  final RoomTypeModel? roomType;
+  final UserModel? user;
 
   int get numberOfNights {
     return checkOutDate.difference(checkInDate).inDays;
@@ -83,30 +107,6 @@ class BookingModel extends Equatable {
 
   bool get canModify {
     return status == BookingStatus.pending || status == BookingStatus.confirmed;
-  }
-
-  factory BookingModel.fromJson(Map<String, dynamic> json) {
-    return BookingModel(
-      id: json['booking_id'] ?? json['id'] ?? '',
-      userId: json['user_id'] ?? '',
-      hotelId: json['hotel_id'] ?? '',
-      roomTypeId: json['room_type_id'] ?? '',
-      bookingNumber: json['booking_number'] ?? '',
-      checkInDate: DateTime.parse(json['check_in_date']),
-      checkOutDate: DateTime.parse(json['check_out_date']),
-      numGuests: json['num_guests'] ?? 1,
-      numRooms: json['num_rooms'] ?? 1,
-      totalAmount: (json['total_amount'] ?? 0.0).toDouble(),
-      commissionAmount: (json['commission_amount'] ?? 0.0).toDouble(),
-      status: BookingStatus.fromString(json['status'] ?? 'PENDING'),
-      paymentStatus: PaymentStatus.fromString(json['payment_status'] ?? 'PENDING'),
-      specialRequests: json['special_requests'],
-      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
-      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
-      hotel: json['hotel'] != null ? HotelModel.fromJson(json['hotel']) : null,
-      roomType: json['room_type'] != null ? RoomTypeModel.fromJson(json['room_type']) : null,
-      user: json['user'] != null ? UserModel.fromJson(json['user']) : null,
-    );
   }
 
   Map<String, dynamic> toJson() {

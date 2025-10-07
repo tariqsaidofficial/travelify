@@ -2,22 +2,22 @@ import '../entities/booking_entity.dart';
 import '../repositories/booking_repository_interface.dart';
 
 class GetUserBookingsUseCase {
-  final BookingRepositoryInterface repository;
 
   GetUserBookingsUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<List<BookingEntity>> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getUserBookings(userId);
+    return repository.getUserBookings(userId);
   }
 }
 
 class CreateBookingUseCase {
-  final BookingRepositoryInterface repository;
 
   CreateBookingUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<BookingEntity> call({
     required String userId,
@@ -58,7 +58,7 @@ class CreateBookingUseCase {
       throw ArgumentError('Total amount must be positive');
     }
 
-    return await repository.createBooking(
+    return repository.createBooking(
       userId: userId,
       hotelId: hotelId,
       roomTypeId: roomTypeId,
@@ -75,22 +75,22 @@ class CreateBookingUseCase {
 }
 
 class GetBookingByIdUseCase {
-  final BookingRepositoryInterface repository;
 
   GetBookingByIdUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<BookingEntity> call(String bookingId) async {
     if (bookingId.trim().isEmpty) {
       throw ArgumentError('Booking ID cannot be empty');
     }
-    return await repository.getBookingById(bookingId);
+    return repository.getBookingById(bookingId);
   }
 }
 
 class CancelBookingUseCase {
-  final BookingRepositoryInterface repository;
 
   CancelBookingUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<void> call(String bookingId) async {
     if (bookingId.trim().isEmpty) {
@@ -103,14 +103,14 @@ class CancelBookingUseCase {
       throw StateError('Booking cannot be cancelled');
     }
     
-    return await repository.cancelBooking(bookingId);
+    return repository.cancelBooking(bookingId);
   }
 }
 
 class GetBookingHistoryUseCase {
-  final BookingRepositoryInterface repository;
 
   GetBookingHistoryUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<List<BookingEntity>> call(
     String userId, {
@@ -120,7 +120,7 @@ class GetBookingHistoryUseCase {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getBookingHistory(
+    return repository.getBookingHistory(
       userId,
       page: page,
       limit: limit,
@@ -129,35 +129,35 @@ class GetBookingHistoryUseCase {
 }
 
 class GetUpcomingBookingsUseCase {
-  final BookingRepositoryInterface repository;
 
   GetUpcomingBookingsUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<List<BookingEntity>> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getUpcomingBookings(userId);
+    return repository.getUpcomingBookings(userId);
   }
 }
 
 class GetPastBookingsUseCase {
-  final BookingRepositoryInterface repository;
 
   GetPastBookingsUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<List<BookingEntity>> call(String userId) async {
     if (userId.trim().isEmpty) {
       throw ArgumentError('User ID cannot be empty');
     }
-    return await repository.getPastBookings(userId);
+    return repository.getPastBookings(userId);
   }
 }
 
 class CheckInBookingUseCase {
-  final BookingRepositoryInterface repository;
 
   CheckInBookingUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<BookingEntity> call(String bookingId) async {
     if (bookingId.trim().isEmpty) {
@@ -175,14 +175,14 @@ class CheckInBookingUseCase {
       throw StateError('Check-in is not available yet');
     }
     
-    return await repository.checkInBooking(bookingId);
+    return repository.checkInBooking(bookingId);
   }
 }
 
 class CheckOutBookingUseCase {
-  final BookingRepositoryInterface repository;
 
   CheckOutBookingUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<BookingEntity> call(String bookingId) async {
     if (bookingId.trim().isEmpty) {
@@ -195,14 +195,14 @@ class CheckOutBookingUseCase {
       throw StateError('Only checked-in bookings can be checked out');
     }
     
-    return await repository.checkOutBooking(bookingId);
+    return repository.checkOutBooking(bookingId);
   }
 }
 
 class CalculateBookingTotalUseCase {
-  final BookingRepositoryInterface repository;
 
   CalculateBookingTotalUseCase(this.repository);
+  final BookingRepositoryInterface repository;
 
   Future<double> call({
     required String roomTypeId,
@@ -220,7 +220,7 @@ class CalculateBookingTotalUseCase {
       throw ArgumentError('Number of rooms must be positive');
     }
 
-    return await repository.calculateBookingTotal(
+    return repository.calculateBookingTotal(
       roomTypeId: roomTypeId,
       checkInDate: checkInDate,
       checkOutDate: checkOutDate,

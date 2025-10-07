@@ -3,10 +3,6 @@ import 'user_model.dart';
 
 /// Authentication response model
 class AuthResponse extends Equatable {
-  final bool success;
-  final String message;
-  final AuthData? data;
-  final Map<String, dynamic>? errors;
 
   const AuthResponse({
     required this.success,
@@ -23,6 +19,10 @@ class AuthResponse extends Equatable {
       errors: json['errors'] as Map<String, dynamic>?,
     );
   }
+  final bool success;
+  final String message;
+  final AuthData? data;
+  final Map<String, dynamic>? errors;
 
   @override
   List<Object?> get props => [success, message, data, errors];
@@ -30,8 +30,6 @@ class AuthResponse extends Equatable {
 
 /// Authentication data containing user and tokens
 class AuthData extends Equatable {
-  final UserModel user;
-  final TokenPair tokens;
 
   const AuthData({
     required this.user,
@@ -44,6 +42,8 @@ class AuthData extends Equatable {
       tokens: TokenPair.fromJson(json['tokens'] as Map<String, dynamic>),
     );
   }
+  final UserModel user;
+  final TokenPair tokens;
 
   Map<String, dynamic> toJson() {
     return {
@@ -58,8 +58,6 @@ class AuthData extends Equatable {
 
 /// JWT Token pair
 class TokenPair extends Equatable {
-  final String accessToken;
-  final String refreshToken;
 
   const TokenPair({
     required this.accessToken,
@@ -72,6 +70,8 @@ class TokenPair extends Equatable {
       refreshToken: json['refresh'] as String? ?? '',
     );
   }
+  final String accessToken;
+  final String refreshToken;
 
   Map<String, dynamic> toJson() {
     return {
@@ -86,15 +86,15 @@ class TokenPair extends Equatable {
 
 /// Login request model
 class LoginRequest extends Equatable {
-  final String email;
-  final String password;
-  final bool rememberMe;
 
   const LoginRequest({
     required this.email,
     required this.password,
     this.rememberMe = false,
   });
+  final String email;
+  final String password;
+  final bool rememberMe;
 
   Map<String, dynamic> toJson() {
     return {
@@ -110,16 +110,6 @@ class LoginRequest extends Equatable {
 
 /// Registration request model
 class RegisterRequest extends Equatable {
-  final String username;
-  final String email;
-  final String firstName;
-  final String lastName;
-  final String password;
-  final String confirmPassword;
-  final String? phoneNumber;
-  final String preferredLanguage;
-  final String preferredCurrency;
-  final bool termsAccepted;
 
   const RegisterRequest({
     required this.username,
@@ -133,6 +123,16 @@ class RegisterRequest extends Equatable {
     this.preferredCurrency = 'USD',
     this.termsAccepted = false,
   });
+  final String username;
+  final String email;
+  final String firstName;
+  final String lastName;
+  final String password;
+  final String confirmPassword;
+  final String? phoneNumber;
+  final String preferredLanguage;
+  final String preferredCurrency;
+  final bool termsAccepted;
 
   Map<String, dynamic> toJson() {
     return {
@@ -166,15 +166,15 @@ class RegisterRequest extends Equatable {
 
 /// Password change request model
 class PasswordChangeRequest extends Equatable {
-  final String oldPassword;
-  final String newPassword;
-  final String confirmPassword;
 
   const PasswordChangeRequest({
     required this.oldPassword,
     required this.newPassword,
     required this.confirmPassword,
   });
+  final String oldPassword;
+  final String newPassword;
+  final String confirmPassword;
 
   Map<String, dynamic> toJson() {
     return {
@@ -190,11 +190,11 @@ class PasswordChangeRequest extends Equatable {
 
 /// Password reset request model
 class PasswordResetRequest extends Equatable {
-  final String email;
 
   const PasswordResetRequest({
     required this.email,
   });
+  final String email;
 
   Map<String, dynamic> toJson() {
     return {
@@ -208,15 +208,15 @@ class PasswordResetRequest extends Equatable {
 
 /// Password reset confirm model
 class PasswordResetConfirm extends Equatable {
-  final String token;
-  final String newPassword;
-  final String confirmPassword;
 
   const PasswordResetConfirm({
     required this.token,
     required this.newPassword,
     required this.confirmPassword,
   });
+  final String token;
+  final String newPassword;
+  final String confirmPassword;
 
   Map<String, dynamic> toJson() {
     return {
@@ -232,13 +232,6 @@ class PasswordResetConfirm extends Equatable {
 
 /// User profile update model
 class UserProfileUpdate extends Equatable {
-  final String? firstName;
-  final String? lastName;
-  final String? phoneNumber;
-  final String? profilePicture;
-  final String? preferredLanguage;
-  final String? preferredCurrency;
-  final UserProfileData? profile;
 
   const UserProfileUpdate({
     this.firstName,
@@ -249,6 +242,13 @@ class UserProfileUpdate extends Equatable {
     this.preferredCurrency,
     this.profile,
   });
+  final String? firstName;
+  final String? lastName;
+  final String? phoneNumber;
+  final String? profilePicture;
+  final String? preferredLanguage;
+  final String? preferredCurrency;
+  final UserProfileData? profile;
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = {};
@@ -278,16 +278,6 @@ class UserProfileUpdate extends Equatable {
 
 /// User profile data model
 class UserProfileData extends Equatable {
-  final String? bio;
-  final DateTime? birthDate;
-  final String? address;
-  final String? city;
-  final String? country;
-  final String? postalCode;
-  final bool emailNotifications;
-  final bool smsNotifications;
-  final bool pushNotifications;
-  final bool marketingEmails;
 
   const UserProfileData({
     this.bio,
@@ -316,6 +306,16 @@ class UserProfileData extends Equatable {
       marketingEmails: json['marketing_emails'] as bool? ?? false,
     );
   }
+  final String? bio;
+  final DateTime? birthDate;
+  final String? address;
+  final String? city;
+  final String? country;
+  final String? postalCode;
+  final bool emailNotifications;
+  final bool smsNotifications;
+  final bool pushNotifications;
+  final bool marketingEmails;
 
   Map<String, dynamic> toJson() {
     return {
@@ -349,14 +349,6 @@ class UserProfileData extends Equatable {
 
 /// User statistics model
 class UserStats extends Equatable {
-  final int loyaltyPoints;
-  final String currentTier;
-  final int totalBookings;
-  final int completedBookings;
-  final int totalOrders;
-  final int completedOrders;
-  final DateTime memberSince;
-  final bool isVerified;
 
   const UserStats({
     required this.loyaltyPoints,
@@ -381,6 +373,14 @@ class UserStats extends Equatable {
       isVerified: json['is_verified'] as bool? ?? false,
     );
   }
+  final int loyaltyPoints;
+  final String currentTier;
+  final int totalBookings;
+  final int completedBookings;
+  final int totalOrders;
+  final int completedOrders;
+  final DateTime memberSince;
+  final bool isVerified;
 
   @override
   List<Object?> get props => [
@@ -397,11 +397,6 @@ class UserStats extends Equatable {
 
 /// API Response wrapper
 class ApiResponse<T> extends Equatable {
-  final bool success;
-  final String message;
-  final T? data;
-  final Map<String, dynamic>? errors;
-  final Map<String, dynamic>? metadata;
 
   const ApiResponse({
     required this.success,
@@ -425,6 +420,11 @@ class ApiResponse<T> extends Equatable {
       metadata: json['metadata'] as Map<String, dynamic>?,
     );
   }
+  final bool success;
+  final String message;
+  final T? data;
+  final Map<String, dynamic>? errors;
+  final Map<String, dynamic>? metadata;
 
   @override
   List<Object?> get props => [success, message, data, errors, metadata];

@@ -13,9 +13,9 @@ abstract class BookingRepository {
 }
 
 class BookingRepositoryImpl implements BookingRepository {
-  final ApiService _apiService;
 
   BookingRepositoryImpl(this._apiService);
+  final ApiService _apiService;
 
   @override
   Future<List<BookingModel>> getUserBookings(String userId) async {

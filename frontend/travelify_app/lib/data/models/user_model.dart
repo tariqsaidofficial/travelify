@@ -1,21 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class UserModel extends Equatable {
-  final String id;
-  final String email;
-  final String firstName;
-  final String lastName;
-  final String? phoneNumber;
-  final String role;
-  final bool isVerified;
-  final bool isActive;
-  final int loyaltyPoints;
-  final String? profilePicture;
-  final String preferredLanguage;
-  final String preferredCurrency;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final DateTime? lastLogin;
 
   const UserModel({
     required this.id,
@@ -35,12 +20,6 @@ class UserModel extends Equatable {
     this.lastLogin,
   });
 
-  String get fullName => '$firstName $lastName';
-  
-  String get initials {
-    return '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'.toUpperCase();
-  }
-
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json['user_id'] ?? json['id'] ?? '',
@@ -59,6 +38,27 @@ class UserModel extends Equatable {
       updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
       lastLogin: json['last_login'] != null ? DateTime.parse(json['last_login']) : null,
     );
+  }
+  final String id;
+  final String email;
+  final String firstName;
+  final String lastName;
+  final String? phoneNumber;
+  final String role;
+  final bool isVerified;
+  final bool isActive;
+  final int loyaltyPoints;
+  final String? profilePicture;
+  final String preferredLanguage;
+  final String preferredCurrency;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? lastLogin;
+
+  String get fullName => '$firstName $lastName';
+  
+  String get initials {
+    return '${firstName.isNotEmpty ? firstName[0] : ''}${lastName.isNotEmpty ? lastName[0] : ''}'.toUpperCase();
   }
 
   Map<String, dynamic> toJson() {

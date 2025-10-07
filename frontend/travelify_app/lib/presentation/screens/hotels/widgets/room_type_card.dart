@@ -5,10 +5,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../data/models/hotel_model.dart';
 
 class RoomTypeCard extends StatelessWidget {
-  final RoomTypeModel roomType;
-  final VoidCallback? onTap;
-  final VoidCallback? onBook;
-  final bool showBookButton;
 
   const RoomTypeCard({
     super.key,
@@ -17,6 +13,10 @@ class RoomTypeCard extends StatelessWidget {
     this.onBook,
     this.showBookButton = true,
   });
+  final RoomTypeModel roomType;
+  final VoidCallback? onTap;
+  final VoidCallback? onBook;
+  final bool showBookButton;
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +94,7 @@ class RoomTypeCard extends StatelessWidget {
                         // Room Size and Occupancy
                         Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.square_foot,
                               size: 16,
                               color: AppColors.textSecondary,
@@ -107,7 +107,7 @@ class RoomTypeCard extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 16),
-                            Icon(
+                            const Icon(
                               Icons.people,
                               size: 16,
                               color: AppColors.textSecondary,
@@ -127,7 +127,7 @@ class RoomTypeCard extends StatelessWidget {
                         // Bed Type
                         Row(
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.bed,
                               size: 16,
                               color: AppColors.textSecondary,

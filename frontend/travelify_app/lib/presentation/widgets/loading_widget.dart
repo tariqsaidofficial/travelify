@@ -3,10 +3,6 @@ import 'package:lottie/lottie.dart';
 import '../../core/constants/app_colors.dart';
 
 class LoadingWidget extends StatelessWidget {
-  final String? message;
-  final double size;
-  final Color? color;
-  final bool showMessage;
 
   const LoadingWidget({
     super.key,
@@ -15,6 +11,10 @@ class LoadingWidget extends StatelessWidget {
     this.color,
     this.showMessage = true,
   });
+  final String? message;
+  final double size;
+  final Color? color;
+  final bool showMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +49,6 @@ class LoadingWidget extends StatelessWidget {
 }
 
 class LoadingOverlay extends StatelessWidget {
-  final Widget child;
-  final bool isLoading;
-  final String? message;
-  final Color? backgroundColor;
 
   const LoadingOverlay({
     super.key,
@@ -61,6 +57,10 @@ class LoadingOverlay extends StatelessWidget {
     this.message,
     this.backgroundColor,
   });
+  final Widget child;
+  final bool isLoading;
+  final String? message;
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -81,10 +81,6 @@ class LoadingOverlay extends StatelessWidget {
 }
 
 class ShimmerLoading extends StatefulWidget {
-  final Widget child;
-  final bool isLoading;
-  final Color? baseColor;
-  final Color? highlightColor;
 
   const ShimmerLoading({
     super.key,
@@ -93,6 +89,10 @@ class ShimmerLoading extends StatefulWidget {
     this.baseColor,
     this.highlightColor,
   });
+  final Widget child;
+  final bool isLoading;
+  final Color? baseColor;
+  final Color? highlightColor;
 
   @override
   State<ShimmerLoading> createState() => _ShimmerLoadingState();
@@ -110,7 +110,7 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
       duration: const Duration(milliseconds: 1500),
       vsync: this,
     );
-    _animation = Tween<double>(begin: -1.0, end: 2.0).animate(
+    _animation = Tween<double>(begin: -1, end: 2).animate(
       CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
     );
     if (widget.isLoading) {
@@ -174,13 +174,6 @@ class _ShimmerLoadingState extends State<ShimmerLoading>
 }
 
 class LoadingButton extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
-  final bool isLoading;
-  final Color? backgroundColor;
-  final Color? textColor;
-  final double? width;
-  final double height;
 
   const LoadingButton({
     super.key,
@@ -192,6 +185,13 @@ class LoadingButton extends StatelessWidget {
     this.width,
     this.height = 48,
   });
+  final String text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final Color? backgroundColor;
+  final Color? textColor;
+  final double? width;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
@@ -232,9 +232,6 @@ class LoadingButton extends StatelessWidget {
 }
 
 class PullToRefreshLoading extends StatelessWidget {
-  final Widget child;
-  final Future<void> Function() onRefresh;
-  final Color? color;
 
   const PullToRefreshLoading({
     super.key,
@@ -242,6 +239,9 @@ class PullToRefreshLoading extends StatelessWidget {
     required this.onRefresh,
     this.color,
   });
+  final Widget child;
+  final Future<void> Function() onRefresh;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -254,9 +254,6 @@ class PullToRefreshLoading extends StatelessWidget {
 }
 
 class SkeletonLoader extends StatelessWidget {
-  final double width;
-  final double height;
-  final BorderRadius? borderRadius;
 
   const SkeletonLoader({
     super.key,
@@ -264,6 +261,9 @@ class SkeletonLoader extends StatelessWidget {
     required this.height,
     this.borderRadius,
   });
+  final double width;
+  final double height;
+  final BorderRadius? borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -284,9 +284,6 @@ class SkeletonLoader extends StatelessWidget {
 }
 
 class ListSkeletonLoader extends StatelessWidget {
-  final int itemCount;
-  final double itemHeight;
-  final EdgeInsetsGeometry? padding;
 
   const ListSkeletonLoader({
     super.key,
@@ -294,6 +291,9 @@ class ListSkeletonLoader extends StatelessWidget {
     this.itemHeight = 80,
     this.padding,
   });
+  final int itemCount;
+  final double itemHeight;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -342,14 +342,14 @@ class ListSkeletonLoader extends StatelessWidget {
 }
 
 class CardSkeletonLoader extends StatelessWidget {
-  final double? width;
-  final double height;
 
   const CardSkeletonLoader({
     super.key,
     this.width,
     this.height = 200,
   });
+  final double? width;
+  final double height;
 
   @override
   Widget build(BuildContext context) {

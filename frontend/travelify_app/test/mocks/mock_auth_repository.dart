@@ -15,12 +15,10 @@ class MockAuthRepository extends Mock implements AuthRepository {
     isVerified: true,
     isActive: true,
     loyaltyPoints: 100,
-    profilePicture: null,
     preferredLanguage: 'en',
     preferredCurrency: 'USD',
-    createdAt: DateTime(2023, 1, 1),
-    updatedAt: DateTime(2023, 1, 1),
-    lastLogin: null,
+    createdAt: DateTime(2023, 1),
+    updatedAt: DateTime(2023, 1),
   );
 
   @override

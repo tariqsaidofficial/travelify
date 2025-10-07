@@ -5,19 +5,6 @@ import '../../data/models/hotel_model.dart';
 
 // Booking state class
 class BookingState {
-  final List<BookingModel> bookings;
-  final BookingModel? selectedBooking;
-  final BookingModel? currentBooking;
-  final bool isLoading;
-  final String? error;
-  final DateTime? checkInDate;
-  final DateTime? checkOutDate;
-  final int numGuests;
-  final int numRooms;
-  final HotelModel? selectedHotel;
-  final RoomTypeModel? selectedRoom;
-  final double? totalAmount;
-  final String? specialRequests;
 
   const BookingState({
     this.bookings = const [],
@@ -34,6 +21,19 @@ class BookingState {
     this.totalAmount,
     this.specialRequests,
   });
+  final List<BookingModel> bookings;
+  final BookingModel? selectedBooking;
+  final BookingModel? currentBooking;
+  final bool isLoading;
+  final String? error;
+  final DateTime? checkInDate;
+  final DateTime? checkOutDate;
+  final int numGuests;
+  final int numRooms;
+  final HotelModel? selectedHotel;
+  final RoomTypeModel? selectedRoom;
+  final double? totalAmount;
+  final String? specialRequests;
 
   BookingState copyWith({
     List<BookingModel>? bookings,
@@ -96,7 +96,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
     state = state.copyWith(
       checkInDate: checkIn,
       checkOutDate: checkOut,
-      error: null,
     );
     
     _calculateTotalAmount();
@@ -108,7 +107,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
     
     state = state.copyWith(
       numGuests: guests,
-      error: null,
     );
     
     _calculateTotalAmount();
@@ -120,7 +118,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
     
     state = state.copyWith(
       numRooms: rooms,
-      error: null,
     );
     
     _calculateTotalAmount();
@@ -130,8 +127,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
   void setSelectedHotel(HotelModel hotel) {
     state = state.copyWith(
       selectedHotel: hotel,
-      selectedRoom: null, // Reset room selection
-      totalAmount: null,
       error: null,
     );
   }
@@ -140,7 +135,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
   void setSelectedRoom(RoomTypeModel room) {
     state = state.copyWith(
       selectedRoom: room,
-      error: null,
     );
     
     _calculateTotalAmount();
@@ -150,7 +144,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
   void setSpecialRequests(String requests) {
     state = state.copyWith(
       specialRequests: requests,
-      error: null,
     );
   }
 
@@ -176,7 +169,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
       return false;
     }
 
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call
@@ -206,7 +199,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
       state = state.copyWith(
         currentBooking: booking,
         isLoading: false,
-        error: null,
       );
 
       return true;
@@ -221,7 +213,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
 
   // Load user bookings
   Future<void> loadBookings() async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call
@@ -235,7 +227,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
       state = state.copyWith(
         bookings: bookings,
         isLoading: false,
-        error: null,
       );
     } catch (e) {
       state = state.copyWith(
@@ -247,7 +238,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
 
   // Load booking by ID
   Future<void> loadBookingById(String bookingId) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call
@@ -262,7 +253,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
       state = state.copyWith(
         selectedBooking: booking,
         isLoading: false,
-        error: null,
       );
     } catch (e) {
       state = state.copyWith(
@@ -274,7 +264,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
 
   // Cancel booking
   Future<bool> cancelBooking(String bookingId) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call
@@ -291,7 +281,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
       state = state.copyWith(
         bookings: updatedBookings,
         isLoading: false,
-        error: null,
       );
 
       return true;
@@ -308,7 +297,7 @@ class BookingNotifier extends StateNotifier<BookingState> {
   Future<bool> confirmPayment(String paymentId) async {
     if (state.currentBooking == null) return false;
 
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
 
     try {
       // Simulate API call
@@ -326,7 +315,6 @@ class BookingNotifier extends StateNotifier<BookingState> {
         currentBooking: updatedBooking,
         bookings: updatedBookings,
         isLoading: false,
-        error: null,
       );
 
       return true;
@@ -342,27 +330,20 @@ class BookingNotifier extends StateNotifier<BookingState> {
   // Clear current booking
   void clearCurrentBooking() {
     state = state.copyWith(
-      currentBooking: null,
       selectedHotel: null,
-      selectedRoom: null,
-      checkInDate: null,
-      checkOutDate: null,
       numGuests: 1,
       numRooms: 1,
-      totalAmount: null,
-      specialRequests: null,
-      error: null,
     );
   }
 
   // Clear error
   void clearError() {
-    state = state.copyWith(error: null);
+    state = state.copyWith();
   }
 
   // Clear selected booking
   void clearSelectedBooking() {
-    state = state.copyWith(selectedBooking: null);
+    state = state.copyWith();
   }
 }
 

@@ -21,8 +21,8 @@ void main() {
         overrides: [
           authRepositoryProvider.overrideWithValue(mockAuthRepository),
         ],
-        child: MaterialApp(
-          home: const LoginScreen(),
+        child: const MaterialApp(
+          home: LoginScreen(),
         ),
       );
     }
@@ -37,7 +37,7 @@ void main() {
       expect(find.byType(TextFormField), findsNWidgets(2)); // Email and password fields
       expect(find.text('Login'), findsOneWidget);
       expect(find.text('Forgot Password?'), findsOneWidget);
-      expect(find.text('Don\'t have an account? Register'), findsOneWidget);
+      expect(find.text("Don't have an account? Register"), findsOneWidget);
     });
 
     testWidgets('should show validation errors for empty fields', (WidgetTester tester) async {
@@ -121,7 +121,7 @@ void main() {
       await tester.pumpWidget(createWidgetUnderTest());
 
       // act
-      await tester.tap(find.text('Don\'t have an account? Register'));
+      await tester.tap(find.text("Don't have an account? Register"));
       await tester.pumpAndSettle();
 
       // assert

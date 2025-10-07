@@ -139,7 +139,7 @@ class StorageServiceImpl implements StorageService {
 
   @override
   Future<String?> getSecureString(String key) async {
-    return await _secureStorage.read(key: key);
+    return _secureStorage.read(key: key);
   }
 
   @override

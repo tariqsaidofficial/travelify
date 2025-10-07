@@ -1,9 +1,9 @@
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mockito/mockito.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
-import 'package:travelify_app/data/repositories/auth_repository.dart';
+import 'package:mockito/mockito.dart';
 import 'package:travelify_app/data/models/user_model.dart';
+import 'package:travelify_app/data/repositories/auth_repository.dart';
 import 'package:travelify_app/presentation/providers/auth_provider.dart';
 
 import 'auth_provider_test.mocks.dart';

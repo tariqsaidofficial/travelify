@@ -1,22 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class BookingEntity extends Equatable {
-  final String id;
-  final String userId;
-  final String hotelId;
-  final String roomTypeId;
-  final DateTime checkInDate;
-  final DateTime checkOutDate;
-  final int adults;
-  final int children;
-  final int rooms;
-  final double totalAmount;
-  final String status;
-  final String paymentStatus;
-  final DateTime createdAt;
-  final DateTime? updatedAt;
-  final String? specialRequests;
-  final Map<String, dynamic>? guestDetails;
 
   const BookingEntity({
     required this.id,
@@ -36,6 +20,22 @@ class BookingEntity extends Equatable {
     this.specialRequests,
     this.guestDetails,
   });
+  final String id;
+  final String userId;
+  final String hotelId;
+  final String roomTypeId;
+  final DateTime checkInDate;
+  final DateTime checkOutDate;
+  final int adults;
+  final int children;
+  final int rooms;
+  final double totalAmount;
+  final String status;
+  final String paymentStatus;
+  final DateTime createdAt;
+  final DateTime? updatedAt;
+  final String? specialRequests;
+  final Map<String, dynamic>? guestDetails;
 
   // Computed properties
   int get totalGuests => adults + children;
@@ -70,12 +70,6 @@ class BookingEntity extends Equatable {
 }
 
 class GuestDetailsEntity extends Equatable {
-  final String firstName;
-  final String lastName;
-  final String email;
-  final String phoneNumber;
-  final String? nationality;
-  final DateTime? dateOfBirth;
 
   const GuestDetailsEntity({
     required this.firstName,
@@ -85,6 +79,12 @@ class GuestDetailsEntity extends Equatable {
     this.nationality,
     this.dateOfBirth,
   });
+  final String firstName;
+  final String lastName;
+  final String email;
+  final String phoneNumber;
+  final String? nationality;
+  final DateTime? dateOfBirth;
 
   String get fullName => '$firstName $lastName';
 

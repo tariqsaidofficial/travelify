@@ -4,11 +4,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../data/models/product_model.dart';
 
 class ProductCard extends StatelessWidget {
-  final ProductModel product;
-  final VoidCallback? onTap;
-  final VoidCallback? onAddToCart;
-  final bool showAddToCartButton;
-  final bool isInCart;
 
   const ProductCard({
     super.key,
@@ -18,6 +13,11 @@ class ProductCard extends StatelessWidget {
     this.showAddToCartButton = true,
     this.isInCart = false,
   });
+  final ProductModel product;
+  final VoidCallback? onTap;
+  final VoidCallback? onAddToCart;
+  final bool showAddToCartButton;
+  final bool isInCart;
 
   @override
   Widget build(BuildContext context) {

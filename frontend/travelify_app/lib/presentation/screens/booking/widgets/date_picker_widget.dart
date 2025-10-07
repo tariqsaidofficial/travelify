@@ -3,12 +3,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 
 class DatePickerWidget extends StatelessWidget {
-  final String label;
-  final DateTime? selectedDate;
-  final VoidCallback onTap;
-  final DateTime? firstDate;
-  final DateTime? lastDate;
-  final String? errorText;
 
   const DatePickerWidget({
     super.key,
@@ -19,6 +13,12 @@ class DatePickerWidget extends StatelessWidget {
     this.lastDate,
     this.errorText,
   });
+  final String label;
+  final DateTime? selectedDate;
+  final VoidCallback onTap;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class DatePickerWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                Icon(
+                const Icon(
                   Icons.arrow_drop_down,
                   color: AppColors.textSecondary,
                 ),
@@ -88,11 +88,6 @@ class DatePickerWidget extends StatelessWidget {
 }
 
 class DateRangePickerWidget extends StatelessWidget {
-  final DateTime? checkInDate;
-  final DateTime? checkOutDate;
-  final Function(DateTime?) onCheckInChanged;
-  final Function(DateTime?) onCheckOutChanged;
-  final String? errorText;
 
   const DateRangePickerWidget({
     super.key,
@@ -102,6 +97,11 @@ class DateRangePickerWidget extends StatelessWidget {
     required this.onCheckOutChanged,
     this.errorText,
   });
+  final DateTime? checkInDate;
+  final DateTime? checkOutDate;
+  final Function(DateTime?) onCheckInChanged;
+  final Function(DateTime?) onCheckOutChanged;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +152,7 @@ class DateRangePickerWidget extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
+                const Icon(
                   Icons.nights_stay,
                   size: 16,
                   color: AppColors.primary,

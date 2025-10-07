@@ -18,11 +18,6 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 // Auth state class
 class AuthState {
-  final UserModel? user;
-  final bool isLoading;
-  final bool isAuthenticated;
-  final String? error;
-  final bool hasSeenOnboarding;
 
   const AuthState({
     this.user,
@@ -31,6 +26,11 @@ class AuthState {
     this.error,
     this.hasSeenOnboarding = true, // Skip onboarding for now
   });
+  final UserModel? user;
+  final bool isLoading;
+  final bool isAuthenticated;
+  final String? error;
+  final bool hasSeenOnboarding;
 
   AuthState copyWith({
     UserModel? user,
@@ -51,19 +51,19 @@ class AuthState {
 
 // Auth notifier
 class AuthNotifier extends StateNotifier<AuthState> {
-  final AuthRepository _authRepository;
-  final StorageService _storageService;
 
   AuthNotifier(this._authRepository, this._storageService) : super(const AuthState()) {
     _initializeAuth();
   }
+  final AuthRepository _authRepository;
+  final StorageService _storageService;
 
   Future<void> _initializeAuth() async {
     state = state.copyWith(isLoading: true);
     
     try {
       // Skip onboarding for now - always set to true
-      final hasSeenOnboarding = true; // await _storageService.getBool('has_seen_onboarding') ?? false;
+      const hasSeenOnboarding = true; // await _storageService.getBool('has_seen_onboarding') ?? false;
       
       // Check if user is logged in
       final isLoggedIn = await _authRepository.isLoggedIn();
@@ -105,7 +105,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> login(String email, String password) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.login(email, password);
     
@@ -123,7 +123,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
           user: user,
           isLoading: false,
           isAuthenticated: true,
-          error: null,
         );
         return true;
       },
@@ -131,7 +130,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> register(Map<String, dynamic> userData) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.register(userData);
     
@@ -149,7 +148,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
           user: user,
           isLoading: false,
           isAuthenticated: true,
-          error: null,
         );
         return true;
       },
@@ -162,15 +160,13 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await _authRepository.logout();
     
     state = state.copyWith(
-      user: null,
       isLoading: false,
       isAuthenticated: false,
-      error: null,
     );
   }
 
   Future<bool> forgotPassword(String email) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.forgotPassword(email);
     
@@ -185,7 +181,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
       (_) {
         state = state.copyWith(
           isLoading: false,
-          error: null,
         );
         return true;
       },
@@ -193,7 +188,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> resetPassword(String token, String newPassword) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.resetPassword(token, newPassword);
     
@@ -208,7 +203,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
       (_) {
         state = state.copyWith(
           isLoading: false,
-          error: null,
         );
         return true;
       },
@@ -216,7 +210,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> updateProfile(Map<String, dynamic> userData) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.updateProfile(userData);
     
@@ -232,7 +226,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
         state = state.copyWith(
           user: user,
           isLoading: false,
-          error: null,
         );
         return true;
       },
@@ -240,7 +233,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> changePassword(String currentPassword, String newPassword) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.changePassword(currentPassword, newPassword);
     
@@ -255,7 +248,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
       (_) {
         state = state.copyWith(
           isLoading: false,
-          error: null,
         );
         return true;
       },
@@ -263,7 +255,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   Future<bool> verifyEmail(String token) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: true);
     
     final result = await _authRepository.verifyEmail(token);
     
@@ -278,7 +270,6 @@ class AuthNotifier extends StateNotifier<AuthState> {
       (_) {
         state = state.copyWith(
           isLoading: false,
-          error: null,
         );
         return true;
       },
@@ -291,7 +282,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   void clearError() {
-    state = state.copyWith(error: null);
+    state = state.copyWith();
   }
 }
 

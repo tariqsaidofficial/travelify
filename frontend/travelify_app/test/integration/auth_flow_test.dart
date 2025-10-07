@@ -39,7 +39,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Navigate to register screen
-      await tester.tap(find.text('Don\'t have an account? Register'));
+      await tester.tap(find.text("Don't have an account? Register"));
       await tester.pumpAndSettle();
 
       // Verify we're on the register screen

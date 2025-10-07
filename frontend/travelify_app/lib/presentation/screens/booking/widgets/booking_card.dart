@@ -4,10 +4,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../data/models/booking_model.dart';
 
 class BookingCard extends StatelessWidget {
-  final BookingModel booking;
-  final VoidCallback? onTap;
-  final VoidCallback? onCancel;
-  final bool showCancelButton;
 
   const BookingCard({
     super.key,
@@ -16,6 +12,10 @@ class BookingCard extends StatelessWidget {
     this.onCancel,
     this.showCancelButton = true,
   });
+  final BookingModel booking;
+  final VoidCallback? onTap;
+  final VoidCallback? onCancel;
+  final bool showCancelButton;
 
   @override
   Widget build(BuildContext context) {

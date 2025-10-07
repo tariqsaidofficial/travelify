@@ -3,9 +3,6 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../data/models/product_model.dart';
 
 class CategoryChip extends StatelessWidget {
-  final CategoryModel category;
-  final bool isSelected;
-  final VoidCallback onTap;
 
   const CategoryChip({
     super.key,
@@ -13,6 +10,9 @@ class CategoryChip extends StatelessWidget {
     required this.isSelected,
     required this.onTap,
   });
+  final CategoryModel category;
+  final bool isSelected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {

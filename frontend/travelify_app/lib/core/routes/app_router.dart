@@ -2,23 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'route_names.dart';
-import '../../presentation/screens/splash_screen.dart';
+import '../../presentation/providers/auth_provider.dart';
+import '../../presentation/screens/auth/forgot_password_screen.dart';
 import '../../presentation/screens/auth/login_screen.dart';
 import '../../presentation/screens/auth/register_screen.dart';
-import '../../presentation/screens/auth/forgot_password_screen.dart';
-import '../../presentation/screens/home/home_screen.dart';
-import '../../presentation/screens/hotels/hotel_list_screen.dart';
-import '../../presentation/screens/hotels/hotel_detail_screen.dart';
-import '../../presentation/screens/booking/booking_screen.dart';
 import '../../presentation/screens/booking/booking_history_screen.dart';
-import '../../presentation/screens/commerce/products_screen.dart';
+import '../../presentation/screens/booking/booking_screen.dart';
 import '../../presentation/screens/commerce/product_detail_screen.dart';
+import '../../presentation/screens/commerce/products_screen.dart';
+import '../../presentation/screens/error/not_found_screen.dart';
+import '../../presentation/screens/home/home_screen.dart';
+import '../../presentation/screens/hotels/hotel_detail_screen.dart';
+import '../../presentation/screens/hotels/hotel_list_screen.dart';
+import '../../presentation/screens/onboarding/onboarding_screen.dart';
 import '../../presentation/screens/profile/profile_screen.dart';
 import '../../presentation/screens/profile/settings_screen.dart';
-import '../../presentation/screens/onboarding/onboarding_screen.dart';
-import '../../presentation/screens/error/not_found_screen.dart';
-import '../../presentation/providers/auth_provider.dart';
+import '../../presentation/screens/splash_screen.dart';
+import 'route_names.dart';
 
 // Router provider
 final routerProvider = Provider<GoRouter>((ref) {

@@ -5,11 +5,6 @@ import '../../../../core/utils/formatters.dart';
 import '../../../providers/cart_provider.dart';
 
 class CartItemWidget extends StatelessWidget {
-  final CartItem cartItem;
-  final VoidCallback? onIncrease;
-  final VoidCallback? onDecrease;
-  final VoidCallback? onRemove;
-  final bool showQuantityControls;
 
   const CartItemWidget({
     super.key,
@@ -19,6 +14,11 @@ class CartItemWidget extends StatelessWidget {
     this.onRemove,
     this.showQuantityControls = true,
   });
+  final CartItem cartItem;
+  final VoidCallback? onIncrease;
+  final VoidCallback? onDecrease;
+  final VoidCallback? onRemove;
+  final bool showQuantityControls;
 
   @override
   Widget build(BuildContext context) {

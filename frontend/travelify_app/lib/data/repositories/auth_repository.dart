@@ -24,9 +24,6 @@ abstract class AuthRepository {
 }
 
 class AuthRepositoryImpl implements AuthRepository {
-  final ApiClient _apiClient;
-  final NetworkInfo _networkInfo;
-  final StorageService _storageService;
 
   AuthRepositoryImpl({
     required ApiClient apiClient,
@@ -35,6 +32,9 @@ class AuthRepositoryImpl implements AuthRepository {
   })  : _apiClient = apiClient,
         _networkInfo = networkInfo,
         _storageService = storageService;
+  final ApiClient _apiClient;
+  final NetworkInfo _networkInfo;
+  final StorageService _storageService;
 
   @override
   Future<Either<Failure, UserModel>> login(String email, String password) async {
@@ -132,7 +132,7 @@ class AuthRepositoryImpl implements AuthRepository {
       
       return const Right(null);
     } catch (e) {
-      return Left(StorageFailure('Failed to clear local data'));
+      return const Left(StorageFailure('Failed to clear local data'));
     }
   }
 

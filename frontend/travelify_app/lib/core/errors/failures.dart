@@ -2,10 +2,10 @@ import 'package:equatable/equatable.dart';
 
 // Base Failure Class
 abstract class Failure extends Equatable {
-  final String message;
-  final String? code;
   
   const Failure(this.message, {this.code});
+  final String message;
+  final String? code;
   
   @override
   List<Object?> get props => [message, code];
@@ -56,13 +56,13 @@ class AuthorizationFailure extends Failure {
 
 // Validation Failure
 class ValidationFailure extends Failure {
-  final Map<String, List<String>>? fieldErrors;
   
   const ValidationFailure(
     super.message, {
     super.code,
     this.fieldErrors,
   });
+  final Map<String, List<String>>? fieldErrors;
   
   @override
   List<Object?> get props => [message, code, fieldErrors];

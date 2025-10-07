@@ -15,14 +15,8 @@ class AppThemes {
         primaryContainer: AppColors.primaryLight,
         secondary: AppColors.secondary,
         secondaryContainer: AppColors.secondaryLight,
-        surface: AppColors.surface,
-        background: AppColors.background,
         error: AppColors.error,
-        onPrimary: AppColors.textOnPrimary,
-        onSecondary: AppColors.textOnSecondary,
         onSurface: AppColors.textPrimary,
-        onBackground: AppColors.textPrimary,
-        onError: AppColors.white,
       ),
       
       // App Bar Theme
@@ -241,12 +235,8 @@ class AppThemes {
         secondary: AppColors.secondary,
         secondaryContainer: AppColors.secondaryDark,
         surface: AppColors.surfaceDark,
-        background: AppColors.backgroundDark,
         error: AppColors.error,
         onPrimary: AppColors.textOnPrimary,
-        onSecondary: AppColors.textOnSecondary,
-        onSurface: AppColors.textPrimaryDark,
-        onBackground: AppColors.textPrimaryDark,
         onError: AppColors.white,
       ),
       

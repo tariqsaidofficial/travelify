@@ -10,7 +10,7 @@ class Formatters {
   
   // Currency formatters
   static final NumberFormat _currencyFormat = NumberFormat.currency(
-    symbol: '\$',
+    symbol: r'$',
     decimalDigits: 2,
   );
   

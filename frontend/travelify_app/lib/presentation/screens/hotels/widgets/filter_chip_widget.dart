@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class FilterChipWidget extends StatelessWidget {
-  final String label;
-  final bool isSelected;
-  final VoidCallback onTap;
-  final IconData? icon;
 
   const FilterChipWidget({
     super.key,
@@ -14,6 +10,10 @@ class FilterChipWidget extends StatelessWidget {
     required this.onTap,
     this.icon,
   });
+  final String label;
+  final bool isSelected;
+  final VoidCallback onTap;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {

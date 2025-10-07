@@ -140,12 +140,23 @@ Contributions are what make the open-source community such an amazing place to l
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
-## Contact
+## Contributors
 
-- **Name**: Your Name
-- **Twitter**: [@your_twitter](https://twitter.com/your_twitter)
-- **Email**: email@example.com
-- **Project Link**: [GitHub Repository](https://github.com/tariqsaidofficial/travelify)
+### Core Development Team
+
+<div align="center">
+
+| Developer | Role | Contact | Links |
+|-----------|------|---------|-------|
+| **Alaa Sharbuka** | ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue) | asharboky@gmail.com | - |
+| **Rezaqi Adib** | ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue) | rezakiadib@gmail.com | [GitHub](https://github.com/rezaqi) • [LinkedIn](https://www.linkedin.com/in/rezeqi) |
+| **Gaith Khreiwesh** | ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue) | khez90918@gmail.com | - |
+| **Hasan Abu Wessam** | Developer | hsanmstf1984@gmail.com | - |
+| **Tariq Said** | ![Full-Stack](https://img.shields.io/badge/Full--Stack-Developer-blue) | tariq.yousef@outlook.com | - |
+
+</div>
+
+**Project Repository**: [GitHub - Travelify](https://github.com/tariqsaidofficial/travelify)
 
 ## Acknowledgments
 

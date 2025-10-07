@@ -1,21 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 class ProductModel extends Equatable {
-  final String id;
-  final String sellerId;
-  final String name;
-  final String description;
-  final double price;
-  final String category;
-  final List<String> images;
-  final Map<String, dynamic> metadata;
-  final bool isActive;
-  final int stockQuantity;
-  final double rating;
-  final int reviewCount;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final ProductCategoryModel? categoryDetails;
 
   const ProductModel({
     required this.id,
@@ -34,14 +19,6 @@ class ProductModel extends Equatable {
     required this.updatedAt,
     this.categoryDetails,
   });
-
-  String get mainImage => images.isNotEmpty ? images.first : '';
-  String get priceText => '\$${price.toStringAsFixed(2)}';
-  String get ratingText => rating.toStringAsFixed(1);
-  bool get isInStock => stockQuantity > 0;
-  bool get isDigital => metadata['is_digital'] == true;
-  String? get downloadUrl => metadata['download_url'];
-  int? get fileSizeBytes => metadata['file_size'];
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
     return ProductModel(
@@ -64,6 +41,29 @@ class ProductModel extends Equatable {
           : null,
     );
   }
+  final String id;
+  final String sellerId;
+  final String name;
+  final String description;
+  final double price;
+  final String category;
+  final List<String> images;
+  final Map<String, dynamic> metadata;
+  final bool isActive;
+  final int stockQuantity;
+  final double rating;
+  final int reviewCount;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final ProductCategoryModel? categoryDetails;
+
+  String get mainImage => images.isNotEmpty ? images.first : '';
+  String get priceText => '\$${price.toStringAsFixed(2)}';
+  String get ratingText => rating.toStringAsFixed(1);
+  bool get isInStock => stockQuantity > 0;
+  bool get isDigital => metadata['is_digital'] == true;
+  String? get downloadUrl => metadata['download_url'];
+  int? get fileSizeBytes => metadata['file_size'];
 
   Map<String, dynamic> toJson() {
     return {
@@ -142,14 +142,6 @@ class ProductModel extends Equatable {
 }
 
 class ProductCategoryModel extends Equatable {
-  final String id;
-  final String name;
-  final String description;
-  final String? icon;
-  final String? parentId;
-  final bool isActive;
-  final DateTime createdAt;
-  final DateTime updatedAt;
 
   const ProductCategoryModel({
     required this.id,
@@ -174,6 +166,14 @@ class ProductCategoryModel extends Equatable {
       updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
     );
   }
+  final String id;
+  final String name;
+  final String description;
+  final String? icon;
+  final String? parentId;
+  final bool isActive;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   Map<String, dynamic> toJson() {
     return {
@@ -224,15 +224,6 @@ class ProductCategoryModel extends Equatable {
 }
 
 class OrderModel extends Equatable {
-  final String id;
-  final String userId;
-  final List<OrderItemModel> items;
-  final double totalAmount;
-  final OrderStatus status;
-  final String paymentMethod;
-  final String? paymentId;
-  final DateTime createdAt;
-  final DateTime updatedAt;
 
   const OrderModel({
     required this.id,
@@ -245,6 +236,31 @@ class OrderModel extends Equatable {
     required this.createdAt,
     required this.updatedAt,
   });
+
+  factory OrderModel.fromJson(Map<String, dynamic> json) {
+    return OrderModel(
+      id: json['order_id'] ?? json['id'] ?? '',
+      userId: json['user_id'] ?? '',
+      items: (json['items'] as List? ?? [])
+          .map((item) => OrderItemModel.fromJson(item))
+          .toList(),
+      totalAmount: (json['total_amount'] ?? 0.0).toDouble(),
+      status: OrderStatus.fromString(json['status'] ?? 'PENDING'),
+      paymentMethod: json['payment_method'] ?? '',
+      paymentId: json['payment_id'],
+      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
+    );
+  }
+  final String id;
+  final String userId;
+  final List<OrderItemModel> items;
+  final double totalAmount;
+  final OrderStatus status;
+  final String paymentMethod;
+  final String? paymentId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   int get totalItems => items.fold(0, (sum, item) => sum + item.quantity);
   
@@ -261,22 +277,6 @@ class OrderModel extends Equatable {
       case OrderStatus.refunded:
         return 'Refunded';
     }
-  }
-
-  factory OrderModel.fromJson(Map<String, dynamic> json) {
-    return OrderModel(
-      id: json['order_id'] ?? json['id'] ?? '',
-      userId: json['user_id'] ?? '',
-      items: (json['items'] as List? ?? [])
-          .map((item) => OrderItemModel.fromJson(item))
-          .toList(),
-      totalAmount: (json['total_amount'] ?? 0.0).toDouble(),
-      status: OrderStatus.fromString(json['status'] ?? 'PENDING'),
-      paymentMethod: json['payment_method'] ?? '',
-      paymentId: json['payment_id'],
-      createdAt: DateTime.parse(json['created_at'] ?? DateTime.now().toIso8601String()),
-      updatedAt: DateTime.parse(json['updated_at'] ?? DateTime.now().toIso8601String()),
-    );
   }
 
   Map<String, dynamic> toJson() {
@@ -308,12 +308,6 @@ class OrderModel extends Equatable {
 }
 
 class OrderItemModel extends Equatable {
-  final String id;
-  final String orderId;
-  final String productId;
-  final int quantity;
-  final double price;
-  final ProductModel? product;
 
   const OrderItemModel({
     required this.id,
@@ -323,8 +317,6 @@ class OrderItemModel extends Equatable {
     required this.price,
     this.product,
   });
-
-  double get totalPrice => price * quantity;
 
   factory OrderItemModel.fromJson(Map<String, dynamic> json) {
     return OrderItemModel(
@@ -336,6 +328,14 @@ class OrderItemModel extends Equatable {
       product: json['product'] != null ? ProductModel.fromJson(json['product']) : null,
     );
   }
+  final String id;
+  final String orderId;
+  final String productId;
+  final int quantity;
+  final double price;
+  final ProductModel? product;
+
+  double get totalPrice => price * quantity;
 
   Map<String, dynamic> toJson() {
     return {

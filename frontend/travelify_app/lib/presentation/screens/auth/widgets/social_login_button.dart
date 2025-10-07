@@ -2,12 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class SocialLoginButton extends StatelessWidget {
-  final String text;
-  final String iconPath;
-  final VoidCallback onPressed;
-  final Color backgroundColor;
-  final Color textColor;
-  final Color borderColor;
 
   const SocialLoginButton({
     super.key,
@@ -18,6 +12,12 @@ class SocialLoginButton extends StatelessWidget {
     this.textColor = AppColors.textPrimary,
     this.borderColor = AppColors.border,
   });
+  final String text;
+  final String iconPath;
+  final VoidCallback onPressed;
+  final Color backgroundColor;
+  final Color textColor;
+  final Color borderColor;
 
   @override
   Widget build(BuildContext context) {
@@ -57,12 +57,12 @@ class SocialLoginButton extends StatelessWidget {
 }
 
 class GoogleLoginButton extends StatelessWidget {
-  final VoidCallback onPressed;
 
   const GoogleLoginButton({
     super.key,
     required this.onPressed,
   });
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -75,12 +75,12 @@ class GoogleLoginButton extends StatelessWidget {
 }
 
 class FacebookLoginButton extends StatelessWidget {
-  final VoidCallback onPressed;
 
   const FacebookLoginButton({
     super.key,
     required this.onPressed,
   });
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -96,12 +96,12 @@ class FacebookLoginButton extends StatelessWidget {
 }
 
 class AppleLoginButton extends StatelessWidget {
-  final VoidCallback onPressed;
 
   const AppleLoginButton({
     super.key,
     required this.onPressed,
   });
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {

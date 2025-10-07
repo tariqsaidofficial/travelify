@@ -2,12 +2,6 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_colors.dart';
 
 class CustomErrorWidget extends StatelessWidget {
-  final String? title;
-  final String? message;
-  final String? actionText;
-  final VoidCallback? onAction;
-  final IconData? icon;
-  final bool showRetryButton;
 
   const CustomErrorWidget({
     super.key,
@@ -83,6 +77,12 @@ class CustomErrorWidget extends StatelessWidget {
       icon: Icons.error_outline,
     );
   }
+  final String? title;
+  final String? message;
+  final String? actionText;
+  final VoidCallback? onAction;
+  final IconData? icon;
+  final bool showRetryButton;
 
   @override
   Widget build(BuildContext context) {
@@ -164,9 +164,6 @@ class CustomErrorWidget extends StatelessWidget {
 
 // Compact error widget for smaller spaces
 class CompactErrorWidget extends StatelessWidget {
-  final String message;
-  final VoidCallback? onRetry;
-  final IconData? icon;
 
   const CompactErrorWidget({
     super.key,
@@ -174,6 +171,9 @@ class CompactErrorWidget extends StatelessWidget {
     this.onRetry,
     this.icon,
   });
+  final String message;
+  final VoidCallback? onRetry;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -210,10 +210,6 @@ class CompactErrorWidget extends StatelessWidget {
 
 // Error banner for inline errors
 class ErrorBanner extends StatelessWidget {
-  final String message;
-  final VoidCallback? onDismiss;
-  final VoidCallback? onAction;
-  final String? actionText;
 
   const ErrorBanner({
     super.key,
@@ -222,6 +218,10 @@ class ErrorBanner extends StatelessWidget {
     this.onAction,
     this.actionText,
   });
+  final String message;
+  final VoidCallback? onDismiss;
+  final VoidCallback? onAction;
+  final String? actionText;
 
   @override
   Widget build(BuildContext context) {
@@ -235,7 +235,7 @@ class ErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
+          const Icon(
             Icons.error_outline,
             color: AppColors.error,
             size: 20,

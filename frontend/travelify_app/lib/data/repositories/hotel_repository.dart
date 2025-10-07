@@ -10,14 +10,14 @@ import '../../domain/repositories/hotel_repository.dart';
 import '../models/hotel_model.dart';
 
 class HotelRepositoryImpl implements HotelRepository {
-  final ApiClient _apiClient;
-  final NetworkInfo _networkInfo;
 
   HotelRepositoryImpl({
     required ApiClient apiClient,
     required NetworkInfo networkInfo,
   })  : _apiClient = apiClient,
         _networkInfo = networkInfo;
+  final ApiClient _apiClient;
+  final NetworkInfo _networkInfo;
 
   @override
   Future<Either<Failure, List<HotelEntity>>> getHotels({

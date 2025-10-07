@@ -57,7 +57,7 @@ void main() {
 
     test('should return correct full name', () {
       // act
-      final result = tUserModel.fullName;
+      const result = tUserModel.fullName;
 
       // assert
       expect(result, equals('John Doe'));
@@ -65,7 +65,7 @@ void main() {
 
     test('should return correct initials', () {
       // act
-      final result = tUserModel.initials;
+      const result = tUserModel.initials;
 
       // assert
       expect(result, equals('JD'));

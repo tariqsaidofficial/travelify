@@ -2,17 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 
 class AuthFormField extends StatelessWidget {
-  final String label;
-  final String? hint;
-  final TextEditingController? controller;
-  final String? Function(String?)? validator;
-  final bool obscureText;
-  final TextInputType keyboardType;
-  final Widget? prefixIcon;
-  final Widget? suffixIcon;
-  final VoidCallback? onSuffixIconTap;
-  final bool enabled;
-  final int maxLines;
 
   const AuthFormField({
     super.key,
@@ -28,6 +17,17 @@ class AuthFormField extends StatelessWidget {
     this.enabled = true,
     this.maxLines = 1,
   });
+  final String label;
+  final String? hint;
+  final TextEditingController? controller;
+  final String? Function(String?)? validator;
+  final bool obscureText;
+  final TextInputType keyboardType;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final VoidCallback? onSuffixIconTap;
+  final bool enabled;
+  final int maxLines;
 
   @override
   Widget build(BuildContext context) {

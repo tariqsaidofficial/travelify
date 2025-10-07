@@ -4,12 +4,12 @@ import '../../entities/hotel_entity.dart';
 import '../../repositories/hotel_repository.dart';
 
 class GetHotelsUseCase {
-  final HotelRepository repository;
 
   GetHotelsUseCase(this.repository);
+  final HotelRepository repository;
 
   Future<Either<Failure, List<HotelEntity>>> call(GetHotelsParams params) async {
-    return await repository.getHotels(
+    return repository.getHotels(
       page: params.page,
       limit: params.limit,
       search: params.search,
@@ -24,15 +24,6 @@ class GetHotelsUseCase {
 }
 
 class GetHotelsParams {
-  final int page;
-  final int limit;
-  final String? search;
-  final String? city;
-  final String? country;
-  final double? minPrice;
-  final double? maxPrice;
-  final double? minRating;
-  final List<String>? amenities;
 
   GetHotelsParams({
     this.page = 1,
@@ -45,4 +36,13 @@ class GetHotelsParams {
     this.minRating,
     this.amenities,
   });
+  final int page;
+  final int limit;
+  final String? search;
+  final String? city;
+  final String? country;
+  final double? minPrice;
+  final double? maxPrice;
+  final double? minRating;
+  final List<String>? amenities;
 }
