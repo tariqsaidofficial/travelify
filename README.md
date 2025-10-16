@@ -9,8 +9,8 @@
   [![Python](https://img.shields.io/badge/Python-3.9+-blue.svg?logo=python)](https://www.python.org/)
   [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-blue.svg?logo=postgresql)](https://www.postgresql.org/)
   
-  [![Android](https://img.shields.io/badge/Android-v0.0.0-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
-  [![iOS](https://img.shields.io/badge/iOS-v0.0.0-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
+  [![Android](https://img.shields.io/badge/Android-v0.0.1-3DDC84?logo=android&logoColor=white)](https://www.android.com/)
+  [![iOS](https://img.shields.io/badge/iOS-v0.0.1-000000?logo=apple&logoColor=white)](https://www.apple.com/ios/)
   [![Status](https://img.shields.io/badge/Status-In%20Development-orange)](https://github.com/tariqsaidofficial/travelify)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/tariqsaidofficial/travelify/pulls)
   [![GitHub stars](https://img.shields.io/github/stars/tariqsaidofficial/travelify?style=social)](https://github.com/tariqsaidofficial/travelify/stargazers)
