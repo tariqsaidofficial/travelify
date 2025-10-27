@@ -6,6 +6,68 @@
 
 ---
 
+## 🔧 المعلومات التقنية
+
+### 📱 التكنولوجيا المستخدمة
+
+**Framework:**
+- Flutter 3.0.0+
+- Dart 3.0.0+
+
+**State Management:**
+- Provider 6.0.5
+- Flutter Riverpod 2.4.0
+
+**Navigation:**
+- Go Router 12.0.0
+
+**Network & API:**
+- Dio 5.3.2 (HTTP Client)
+- Retrofit 4.0.3 (Type-safe API calls)
+- Pretty Dio Logger 1.3.1
+
+**Storage:**
+- Flutter Secure Storage 9.0.0 (للـ Tokens)
+- Shared Preferences 2.2.2
+- Hive 2.2.3 (Local Database)
+- SQLite 2.3.0
+
+**UI Components:**
+- Cached Network Image 3.3.0
+- Shimmer 3.0.0
+- Lottie 2.6.0
+- Carousel Slider 4.2.1
+
+**Maps & Location:**
+- Google Maps Flutter 2.5.0
+- Geolocator 10.1.0
+
+**Payment:**
+- Flutter Stripe 9.5.0
+
+**Analytics & Monitoring:**
+- Firebase Core 2.22.0
+- Firebase Analytics 10.6.0
+- Firebase Crashlytics 3.4.0
+- Sentry Flutter 7.13.0
+
+### 🌐 المستودع على GitHub
+
+**Repository:** https://github.com/tariqsaidofficial/travelify
+
+**البرانش الرئيسي للتطوير:**
+- `dev` - https://github.com/tariqsaidofficial/travelify/tree/dev
+
+**مجلد Frontend:**
+- https://github.com/tariqsaidofficial/travelify/tree/dev/frontend/travelify_app
+
+**⚠️ مهم جداً:**
+- ✅ **التزم بالهيكل التنظيمي الحالي** - لا تغير أسماء المجلدات أو البنية
+- ✅ **اعمل على برانش `dev` فقط**
+- ✅ **لا تعمل Push مباشر** - استخدم Pull Requests فقط
+
+---
+
 ## 🏗️ البنية المعمارية
 
 ### نظام الربط
@@ -78,7 +140,21 @@ lib/
 
 ## 🚀 البدء السريع
 
-### 1️⃣ متطلبات التشغيل
+### 1️⃣ استنساخ المشروع
+
+```bash
+# استنساخ المستودع
+git clone https://github.com/tariqsaidofficial/travelify.git
+cd travelify
+
+# التبديل إلى برانش dev
+git checkout dev
+
+# الانتقال إلى مجلد Frontend
+cd frontend/travelify_app
+```
+
+### 2️⃣ متطلبات التشغيل
 
 ```bash
 ✅ Flutter SDK 3.0.0+
@@ -87,7 +163,7 @@ lib/
 ✅ Git
 ```
 
-### 2️⃣ الإعداد الأولي
+### 3️⃣ الإعداد الأولي
 
 ```bash
 # التأكد من تثبيت Flutter
@@ -104,6 +180,17 @@ flutter run
 
 # تشغيل على جهاز محدد
 flutter run -d <device_id>
+```
+
+### 4️⃣ إنشاء Branch جديد للعمل
+
+```bash
+# أنشئ branch جديد من dev
+git checkout -b feature/your-feature-name
+
+# مثال:
+git checkout -b feature/add-booking-screen
+git checkout -b fix/login-validation
 ```
 
 ### 3️⃣ إعداد الاتصال بـ Backend
@@ -1291,28 +1378,102 @@ flutter test --coverage
 
 ---
 
-## 📱 البناء والنشر
+## 🔄 سير العمل (Git Workflow)
+
+### 📝 قواعد العمل الأساسية
+
+**⚠️ مهم جداً:**
+1. ✅ **لا تعمل Push مباشر إلى `dev` أو `main`**
+2. ✅ **استخدم Pull Requests فقط**
+3. ✅ **كل feature/fix في branch منفصل**
+4. ✅ **اطلب Code Review قبل الدمج**
+
+### 🔀 خطوات العمل
+
+#### 1️⃣ بدء العمل على Feature جديد
+
+```bash
+# تحديث برانش dev
+git checkout dev
+git pull origin dev
+
+# إنشاء branch جديد
+git checkout -b feature/your-feature-name
+
+# مثال:
+git checkout -b feature/add-payment-screen
+git checkout -b fix/image-loading
+```
+
+#### 2️⃣ أثناء العمل
+
+```bash
+# إضافة التغييرات
+git add .
+
+# عمل Commit مع رسالة واضحة
+git commit -m "feat: add payment screen UI"
+git commit -m "fix: resolve image caching issue"
+
+# رفع التغييرات لـ GitHub
+git push origin feature/your-feature-name
+```
+
+#### 3️⃣ إنشاء Pull Request
+
+1. اذهب إلى: https://github.com/tariqsaidofficial/travelify/pulls
+2. اضغط **New Pull Request**
+3. اختر:
+   - **Base:** `dev`
+   - **Compare:** `feature/your-feature-name`
+4. اكتب وصف واضح للتغييرات
+5. أضف Screenshots للـ UI changes
+6. اطلب Review من المسؤولين
+7. انتظر الموافقة والدمج
+
+**⚠️ لا تقم بالدمج بنفسك!** - سيتم المراجعة والدمج من قبل المسؤولين (Stage 1)
+
+### 📋 معايير Commit Messages
+
+```bash
+# استخدم البادئات التالية:
+feat: إضافة ميزة جديدة
+fix: إصلاح خطأ
+refactor: إعادة هيكلة الكود
+docs: تحديث التوثيق
+test: إضافة اختبارات
+style: تنسيق الكود
+chore: مهام صيانة
+
+# أمثلة:
+git commit -m "feat: add hotel booking flow"
+git commit -m "fix: resolve login button alignment"
+git commit -m "refactor: optimize image loading"
+```
+
+---
+
+## 📱 البناء والاختبار المحلي
 
 ### Android
 
 ```bash
-# بناء APK
-flutter build apk --release
+# بناء APK للاختبار
+flutter build apk --debug
 
-# بناء App Bundle
-flutter build appbundle --release
-
-# الملف سيكون في: build/app/outputs/
+# الملف سيكون في: build/app/outputs/flutter-apk/
 ```
 
 ### iOS
 
 ```bash
-# بناء IPA
-flutter build ios --release
+# بناء للاختبار
+flutter build ios --debug
 
 # الملف سيكون في: build/ios/iphoneos/
 ```
+
+**⚠️ ملاحظة:** البناء للإنتاج (Release) يتم من قبل فريق Stage 1 فقط.
 
 ---
 
@@ -1377,41 +1538,62 @@ CORS_ALLOW_ALL_ORIGINS = True
 ☐ اختبار Loading States
 ```
 
-### 📝 قبل الـ Push
+### 📝 قبل إنشاء Pull Request
 ```
-☐ كتابة Commit Message واضح
-☐ تحديث CHANGELOG.md
+☐ كتابة Commit Messages واضحة
 ☐ مراجعة الكود (Self Code Review)
 ☐ التأكد من عدم وجود print() statements
 ☐ التأكد من عدم وجود TODO غير محلولة
 ☐ حذف الكود المعلق (Commented Code)
 ☐ التأكد من تحديث pubspec.yaml إذا أضفت package
+☐ التأكد من عدم رفع ملفات حساسة
+☐ اختبار على Android و iOS
 ```
 
-### 🔄 بعد الـ Push
+### 🔄 بعد Push وإنشاء PR
 ```
-☐ إخطار الفريق بالتغييرات
-☐ تحديث Jira/Trello
-☐ طلب Code Review
-☐ مراقبة CI/CD Pipeline
-☐ اختبار على أجهزة حقيقية إن أمكن
+☐ كتابة وصف واضح للـ Pull Request
+☐ إضافة Screenshots للتغييرات في UI
+☐ ربط PR بـ Issue المتعلق (إن وجد)
+☐ طلب Code Review من المسؤولين
+☐ الرد على ملاحظات المراجعين
+☐ إخطار فريق Backend إذا كان هناك تغييرات في API Integration
 ```
 
-### ⚠️ تنبيهات خاصة
+### ⚠️ تنبيهات خاصة - اقرأها بعناية!
 ```
-☐ إذا غيرت API Integration: راجع مع Backend
-☐ إذا أضفت Package جديد: تأكد من التوافق
+☐ إذا غيرت API Integration: راجع مع Backend أولاً
+☐ إذا أضفت Package جديد: تأكد من التوافق مع المشروع
 ☐ إذا غيرت Navigation: اختبر جميع المسارات
 ☐ إذا غيرت State Management: اختبر جميع الحالات
+☐ لا تدمج PR بنفسك - انتظر موافقة المسؤولين
+☐ لا تعمل Push مباشر على dev أو main
 ```
 
 ---
 
-## 🤝 التواصل مع Backend
+## 🤝 التواصل والتنسيق
 
-- **عند حاجة endpoint جديد**: اطلب من Backend
-- **عند تغيير في API**: تأكد من التحديث
-- **عند مشكلة في البيانات**: راجع مع Backend
+### مع فريق Backend
+- **عند حاجة endpoint جديد**: اطلب منهم قبل 48 ساعة
+- **عند تغيير في API Response**: تأكد من التحديث
+- **عند مشكلة في البيانات**: راجع معهم فوراً
+- **عند خطأ 401/403/500**: أبلغهم بالتفاصيل
+
+### مع فريق Frontend
+- **عند تغيير في Shared Components**: أخبر الفريق
+- **عند إضافة Package جديد**: ناقش مع الفريق
+- **عند مشكلة تقنية**: اسأل في قناة الفريق
+
+### مع المسؤولين (Stage 1)
+- **عند الانتهاء من Feature**: أنشئ Pull Request
+- **عند الحاجة لـ API Keys**: اطلب القيم الصحيحة
+- **عند مشكلة في الـ Build**: أبلغهم فوراً
+
+### 📢 قنوات التواصل
+- **GitHub Issues**: للمشاكل والـ Bugs
+- **Pull Requests**: للمراجعة والنقاش
+- **قناة الفريق**: للتنسيق اليومي
 
 ---
 
