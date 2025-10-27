@@ -6,6 +6,74 @@
 
 ---
 
+## 🔧 المعلومات التقنية
+
+### 📦 التكنولوجيا المستخدمة
+
+**اللغة البرمجية:**
+- Python 3.10+
+
+**Framework:**
+- Django 4.2.25
+- Django REST Framework 3.15.2
+
+**قاعدة البيانات:**
+- PostgreSQL (Production)
+- SQLite (Development/Testing)
+
+**المصادقة:**
+- JWT (JSON Web Tokens) - djangorestframework-simplejwt 5.5.1
+
+**المكتبات الرئيسية:**
+- `django-cors-headers` - للتعامل مع CORS
+- `drf-spectacular` - توثيق API تلقائي
+- `django-environ` - إدارة Environment Variables
+- `celery` - المهام غير المتزامنة
+- `redis` - Caching
+- `stripe` & `paypalrestsdk` - معالجة المدفوعات
+- `boto3` & `django-storages` - تخزين الملفات (AWS S3)
+- `sentry-sdk` - مراقبة الأخطاء
+
+### 📂 هيكل المشروع
+
+```
+backend/
+├── apps/                    # تطبيقات Django
+│   ├── accounts/           # المستخدمين والمصادقة
+│   ├── hotels/             # إدارة الفنادق
+│   ├── bookings/           # نظام الحجوزات
+│   ├── commerce/           # المنتجات الرقمية
+│   ├── payments/           # معالجة المدفوعات
+│   ├── loyalty/            # برنامج الولاء
+│   └── notifications/      # نظام الإشعارات
+├── core/                   # المكونات المشتركة
+├── travelify/              # إعدادات المشروع
+│   └── settings/
+│       ├── base.py        # الإعدادات الأساسية
+│       ├── development.py # إعدادات التطوير
+│       └── production.py  # إعدادات الإنتاج
+├── scripts/                # نصوص مساعدة
+├── requirements/           # متطلبات المشروع
+└── manage.py              # أداة إدارة Django
+```
+
+### 🌐 المستودع على GitHub
+
+**Repository:** https://github.com/tariqsaidofficial/travelify
+
+**البرانش الرئيسي للتطوير:**
+- `dev` - https://github.com/tariqsaidofficial/travelify/tree/dev
+
+**مجلد Backend:**
+- https://github.com/tariqsaidofficial/travelify/tree/dev/backend
+
+**⚠️ مهم جداً:**
+- ✅ **التزم بالهيكل التنظيمي الحالي** - لا تغير أسماء المجلدات أو البنية
+- ✅ **اعمل على برانش `dev` فقط**
+- ✅ **لا تعمل Push مباشر** - استخدم Pull Requests فقط
+
+---
+
 ## 🏗️ البنية المعمارية
 
 ### نظام الربط
@@ -24,7 +92,9 @@ PostgreSQL Database
 
 ---
 
-## 📁 الهيكل التنظيمي
+## 📁 الهيكل التنظيمي (لا تغيره!)
+
+**⚠️ تحذير:** الهيكل التالي محدد ومعتمد - **لا تقم بتغيير أسماء المجلدات أو البنية**
 
 ```
 backend/
@@ -38,15 +108,35 @@ backend/
 │   └── notifications/        # نظام الإشعارات
 ├── core/                     # المكونات المشتركة
 ├── travelify/                # إعدادات المشروع
+│   └── settings/
+│       ├── base.py          # الإعدادات الأساسية
+│       ├── development.py   # للتطوير المحلي
+│       └── production.py    # للإنتاج
 ├── scripts/                  # نصوص مساعدة
-└── requirements/             # المتطلبات
+├── requirements.txt          # المتطلبات الأساسية
+├── manage.py                # أداة إدارة Django
+└── .env                     # المتغيرات البيئية (لا ترفعه لـ Git!)
 ```
 
 ---
 
 ## 🚀 البدء السريع
 
-### 1️⃣ الإعداد الأولي
+### 1️⃣ استنساخ المشروع
+
+```bash
+# استنساخ المستودع
+git clone https://github.com/tariqsaidofficial/travelify.git
+cd travelify
+
+# التبديل إلى برانش dev
+git checkout dev
+
+# الانتقال إلى مجلد Backend
+cd backend
+```
+
+### 2️⃣ الإعداد الأولي
 
 ```bash
 # إنشاء البيئة الافتراضية
@@ -55,28 +145,39 @@ source venv/bin/activate  # Mac/Linux
 # venv\Scripts\activate   # Windows
 
 # تثبيت المتطلبات
-pip install -r requirements/development.txt
+pip install -r requirements.txt
 
 # إعداد ملف البيئة
 cp .env.example .env
-# عدل الملف بالقيم المناسبة
+# عدل الملف بالقيم المناسبة (اطلب من المسؤول)
 
 # إعداد قاعدة البيانات
 python manage.py migrate
 
-# إنشاء مستخدم إداري
+# إنشاء مستخدم إداري (للتطوير المحلي)
 python manage.py createsuperuser
 
-# تشغيل الخادم
+# تشغيل الخادم المحلي
 python manage.py runserver
 ```
 
-### 2️⃣ التحقق من التشغيل
+### 3️⃣ التحقق من التشغيل
 
 ```bash
 # API: http://127.0.0.1:8000/api/
 # Admin: http://127.0.0.1:8000/admin/
 # Docs: http://127.0.0.1:8000/api/docs/
+```
+
+### 4️⃣ إنشاء Branch جديد للعمل
+
+```bash
+# أنشئ branch جديد من dev
+git checkout -b feature/your-feature-name
+
+# مثال:
+git checkout -b feature/add-hotel-reviews
+git checkout -b fix/booking-validation
 ```
 
 ---
@@ -646,17 +747,76 @@ python scripts/seed_data.py
 
 ---
 
-## 🐳 Docker
+## 🔄 سير العمل (Git Workflow)
+
+### 📝 قواعد العمل الأساسية
+
+**⚠️ مهم جداً:**
+1. ✅ **لا تعمل Push مباشر إلى `dev` أو `main`**
+2. ✅ **استخدم Pull Requests فقط**
+3. ✅ **كل feature/fix في branch منفصل**
+4. ✅ **اطلب Code Review قبل الدمج**
+
+### 🔀 خطوات العمل
+
+#### 1️⃣ بدء العمل على Feature جديد
 
 ```bash
-# بناء وتشغيل
-docker-compose up --build
+# تحديث برانش dev
+git checkout dev
+git pull origin dev
 
-# في الخلفية
-docker-compose up -d
+# إنشاء branch جديد
+git checkout -b feature/your-feature-name
 
-# إيقاف
-docker-compose down
+# مثال:
+git checkout -b feature/add-hotel-search
+git checkout -b fix/payment-error
+```
+
+#### 2️⃣ أثناء العمل
+
+```bash
+# إضافة التغييرات
+git add .
+
+# عمل Commit مع رسالة واضحة
+git commit -m "feat: add hotel search functionality"
+git commit -m "fix: resolve payment validation error"
+
+# رفع التغييرات لـ GitHub
+git push origin feature/your-feature-name
+```
+
+#### 3️⃣ إنشاء Pull Request
+
+1. اذهب إلى: https://github.com/tariqsaidofficial/travelify/pulls
+2. اضغط **New Pull Request**
+3. اختر:
+   - **Base:** `dev`
+   - **Compare:** `feature/your-feature-name`
+4. اكتب وصف واضح للتغييرات
+5. اطلب Review من المسؤولين
+6. انتظر الموافقة والدمج
+
+**⚠️ لا تقم بالدمج بنفسك!** - سيتم المراجعة والدمج من قبل المسؤولين (Stage 1)
+
+### 📋 معايير Commit Messages
+
+```bash
+# استخدم البادئات التالية:
+feat: إضافة ميزة جديدة
+fix: إصلاح خطأ
+refactor: إعادة هيكلة الكود
+docs: تحديث التوثيق
+test: إضافة اختبارات
+style: تنسيق الكود
+chore: مهام صيانة
+
+# أمثلة:
+git commit -m "feat: add hotel rating system"
+git commit -m "fix: resolve booking date validation"
+git commit -m "refactor: optimize database queries"
 ```
 
 ---
@@ -717,41 +877,62 @@ CORS_ALLOW_ALL_ORIGINS = True  # للتطوير
 ☐ اختبار API بـ Postman/Thunder Client
 ```
 
-### 📝 قبل الـ Push
+### 📝 قبل إنشاء Pull Request
 ```
-☐ كتابة Commit Message واضح
-☐ تحديث CHANGELOG.md
-☐ تحديث API Documentation (Swagger)
+☐ كتابة Commit Messages واضحة
+☐ تحديث API Documentation (Swagger) إذا لزم
 ☐ مراجعة الكود (Self Code Review)
 ☐ التأكد من عدم وجود print() statements
 ☐ التأكد من عدم وجود TODO غير محلولة
 ☐ حذف الكود المعلق (Commented Code)
+☐ التأكد من تحديث .env.example إذا أضفت متغيرات جديدة
+☐ التأكد من عدم رفع .env أو أي ملفات حساسة
 ```
 
-### 🔄 بعد الـ Push
+### 🔄 بعد Push وإنشاء PR
 ```
-☐ إخطار الفريق بالتغييرات
-☐ تحديث Jira/Trello
-☐ طلب Code Review
-☐ مراقبة CI/CD Pipeline
-☐ اختبار على Staging Environment
+☐ كتابة وصف واضح للـ Pull Request
+☐ إضافة Screenshots إذا كان هناك تغييرات UI
+☐ ربط PR بـ Issue المتعلق (إن وجد)
+☐ طلب Code Review من المسؤولين
+☐ الرد على ملاحظات المراجعين
+☐ إخطار فريق Frontend إذا كان هناك تغييرات في API
 ```
 
-### ⚠️ تنبيهات خاصة
+### ⚠️ تنبيهات خاصة - اقرأها بعناية!
 ```
-☐ إذا غيرت API: أخبر Frontend فوراً
-☐ إذا غيرت Database Schema: راجع مع الفريق
-☐ إذا أضفت Dependency جديدة: وثقها
+☐ إذا غيرت API Endpoints: أخبر Frontend فوراً قبل الدمج
+☐ إذا غيرت Database Schema: راجع مع الفريق أولاً
+☐ إذا أضفت Dependency جديدة: أضفها في requirements.txt
 ☐ إذا غيرت Environment Variables: حدّث .env.example
+☐ لا تدمج PR بنفسك - انتظر موافقة المسؤولين
+☐ لا تعمل Push مباشر على dev أو main
 ```
 
 ---
 
-## 🤝 التواصل
+## 🤝 التواصل والتنسيق
 
-- **قبل تغيير API**: أخبر Frontend
-- **عند إضافة endpoint**: وثقه
-- **عند تغيير البيانات**: نسق مع الفريق
+### مع فريق Frontend
+- **قبل تغيير API Endpoints**: أخبرهم قبل 48 ساعة على الأقل
+- **عند إضافة endpoint جديد**: وثقه في Swagger فوراً
+- **عند تغيير بنية JSON**: نسق معهم أولاً
+- **عند تغيير HTTP Status Codes**: أخطرهم
+
+### مع فريق Backend
+- **قبل تغيير Database Schema**: ناقش مع الفريق
+- **عند إضافة Model جديد**: اتبع نفس النمط الموجود
+- **عند مشكلة تقنية**: اسأل في قناة الفريق
+
+### مع المسؤولين (Stage 1)
+- **عند الانتهاء من Feature**: أنشئ Pull Request
+- **عند الحاجة لـ Environment Variables**: اطلب القيم الصحيحة
+- **عند مشكلة في الـ Deployment**: أبلغهم فوراً
+
+### 📢 قنوات التواصل
+- **GitHub Issues**: للمشاكل والـ Bugs
+- **Pull Requests**: للمراجعة والنقاش
+- **قناة الفريق**: للتنسيق اليومي
 
 ---
 
